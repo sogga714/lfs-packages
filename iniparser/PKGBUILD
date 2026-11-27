@@ -1,0 +1,28 @@
+pkgname=iniparser
+pkgver=4.3.2
+pkgrel=1
+pkgdesc="A free stand-alone ini file parsing library written in portable ANSI C"
+arch=('x86_64')
+url="https://github.com/ndevilla/iniparser"
+license=('MIT')
+depends=('glibc')
+makedepends=('cmake' 'gcc')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/ndevilla/iniparser/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('e9eb6be555c30fbef87e5a07333fcff6ef8c5bbbdc5710321bbad7ebae0612a7')
+
+build() {
+  cmake \
+    -S "$pkgname-$pkgver" \
+    -B build \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_STATIC_LIBS=OFF
+  cmake --build build
+}
+
+package() {
+  cd build
+  make DESTDIR="$pkgdir" install
+  install -Dm644 "$srcdir/$pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

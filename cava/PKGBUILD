@@ -1,0 +1,32 @@
+pkgname=cava
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Console-based Audio Visualizer with support for multiple backends"
+arch=('x86_64')
+url="https://github.com/karlstav/cava"
+license=('MIT')
+depends=(
+  'fftw'
+  'glibc'
+  'iniparser'
+  'alsa-lib'
+  'libpipewire'
+  'libpulse'
+  'ncurses'
+)
+makedepends=('gcc' 'make')
+source=("$url/releases/download/$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('603c6af87a4bd100a171dad1c657364b914d172eca1a27a6f18a71ea586056cc')
+
+build() {
+  cd "$pkgname-$pkgver"
+  ./configure --prefix=/usr
+  make
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make DESTDIR="$pkgdir" install
+  install -vDm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md
+  install -vDm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE
+}

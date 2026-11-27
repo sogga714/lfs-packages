@@ -37,6 +37,9 @@ Core / shell:
 - `fastfetch` — system information tool.
 - `fetch` — animated 3D terminal fetch; uses fastfetch logos.
 - `cmatrix` — curses-based scrolling "Matrix"-like screen.
+- `cava` — console audio visualizer with PulseAudio, PipeWire, ALSA and
+  ncurses support. Uses `fftw` and `iniparser`.
+- `fftw`, `iniparser` — FFT and INI parsing libraries used by `cava`.
 - `pacman-contrib` — `paccache`, `checkupdates`, `pactree`.
 - `dmidecode` — SMBIOS/DMI table decoder (`dmidecode`, `biosdecode`, `vpddecode`).
 - `wl-clipboard`, `cliphist-bin`, `grim`, `slurp`, `fnott`, `mako`, `playerctl`,
