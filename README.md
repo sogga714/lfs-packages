@@ -42,6 +42,8 @@ Core / shell:
 - `fftw`, `iniparser` — FFT and INI parsing libraries used by `cava`.
 - `pacman-contrib` — `paccache`, `checkupdates`, `pactree`.
 - `dmidecode` — SMBIOS/DMI table decoder (`dmidecode`, `biosdecode`, `vpddecode`).
+- `dosfstools` — FAT12/16/32 filesystem utilities (`mkfs.fat`, `fsck.fat`,
+  `fatlabel`).
 - `wl-clipboard`, `cliphist-bin`, `grim`, `slurp`, `fnott`, `mako`, `playerctl`,
   `wlr-randr`, `yambar` — Wayland desktop utilities.
 - `libnotify` — desktop notification library and `notify-send` tool.
