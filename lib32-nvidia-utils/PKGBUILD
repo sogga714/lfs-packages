@@ -1,0 +1,64 @@
+pkgname=lib32-nvidia-utils
+pkgver=615.78.08
+pkgrel=1
+pkgdesc="NVIDIA 32-bit userspace libraries matching the installed 615.78.08 driver"
+arch=('x86_64')
+url="https://www.nvidia.com"
+license=('custom:NVIDIA')
+depends=('lib32-steam')
+options=('!strip' '!debug')
+source=("NVIDIA-Linux-x86_64-$pkgver.run::https://us.download.nvidia.com/XFree86/Linux-x86_64/$pkgver/NVIDIA-Linux-x86_64-$pkgver.run")
+sha256sums=('3e3f6dddc2ee767a08185300af7be3cb286ece76698d2dde3524599782d07ffe')
+noextract=("NVIDIA-Linux-x86_64-$pkgver.run")
+
+_sonames=(
+  libEGL_nvidia.so.0:libEGL_nvidia.so.$pkgver
+  libGLESv1_CM_nvidia.so.1:libGLESv1_CM_nvidia.so.$pkgver
+  libGLESv2_nvidia.so.2:libGLESv2_nvidia.so.$pkgver
+  libGLX_nvidia.so.0:libGLX_nvidia.so.$pkgver
+  libnvcuvid.so.1:libnvcuvid.so.$pkgver
+  libnvidia-allocator.so.1:libnvidia-allocator.so.$pkgver
+  libnvidia-encode.so.1:libnvidia-encode.so.$pkgver
+  libnvidia-fbc.so.1:libnvidia-fbc.so.$pkgver
+  libnvidia-ml.so.1:libnvidia-ml.so.$pkgver
+  libnvidia-opticalflow.so.1:libnvidia-opticalflow.so.$pkgver
+  libnvidia-ptxjitcompiler.so.1:libnvidia-ptxjitcompiler.so.$pkgver
+  libnvidia-egl-gbm.so.1:libnvidia-egl-gbm.so.1.1.3
+  libnvidia-egl-wayland.so.1:libnvidia-egl-wayland.so.1.1.20
+  libnvidia-egl-wayland2.so.1:libnvidia-egl-wayland2.so.1.0.2
+  libnvidia-egl-xcb.so.1:libnvidia-egl-xcb.so.1.0.6
+  libnvidia-egl-xlib.so.1:libnvidia-egl-xlib.so.1.0.6
+  libvdpau_nvidia.so.1:libvdpau_nvidia.so.$pkgver
+)
+
+_plain=(
+  libnvidia-eglcore.so.$pkgver
+  libnvidia-glcore.so.$pkgver
+  libnvidia-glsi.so.$pkgver
+  libnvidia-glvkspirv.so.$pkgver
+  libnvidia-gpucomp.so.$pkgver
+  libnvidia-tls.so.$pkgver
+)
+
+build() {
+  sh "$srcdir/NVIDIA-Linux-x86_64-$pkgver.run" --extract-only --target "$srcdir/nv" >/dev/null
+}
+
+package() {
+  install -d "$pkgdir/usr/lib32"
+  for f in "${_plain[@]}"; do
+    install -m755 "$srcdir/nv/32/$f" "$pkgdir/usr/lib32/$f"
+  done
+  for s in "${_sonames[@]}"; do
+    link=${s%%:*}; target=${s#*:}
+    install -m755 "$srcdir/nv/32/$target" "$pkgdir/usr/lib32/$target"
+    ln -s "$target" "$pkgdir/usr/lib32/$link"
+  done
+
+  install -d "$pkgdir/usr/share/vulkan/icd.d" "$pkgdir/usr/share/vulkan/implicit_layer.d"
+  install -m644 "$srcdir/nv/nvidia_icd.json" "$pkgdir/usr/share/vulkan/icd.d/"
+  install -m644 "$srcdir/nv/nvidia_layers.json" "$pkgdir/usr/share/vulkan/implicit_layer.d/"
+
+  install -d "$pkgdir/usr/share/licenses/lib32-nvidia-utils"
+  install -m644 "$srcdir/nv/LICENSE" "$pkgdir/usr/share/licenses/lib32-nvidia-utils/"
+}

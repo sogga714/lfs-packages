@@ -34,6 +34,15 @@ Core / shell:
 - `prismlauncher-bin` — Prism Launcher for Minecraft (self-contained Qt6
   portable bundle; provides `prismlauncher`).
 
+Gaming:
+
+- `lib32-steam` — 32-bit runtime stack for Steam (glibc, X11, Mesa/Vulkan,
+  audio, NSS; repacked from Arch multilib binaries).
+- `lib32-nvidia-utils` — 32-bit NVIDIA userspace libraries matching the
+  installed 615.78.08 driver.
+- `steam` — Valve's Steam client. Requires an X11 display or Xwayland; a
+  pure Wayland session without Xwayland cannot start the client.
+
 Waybar and its build chain:
 
 - `libsigc++`, `glibmm`, `atkmm`, `cairomm`, `pangomm`, `gtkmm3`

@@ -1,0 +1,177 @@
+pkgname=lib32-steam
+pkgver=2026.11.27
+pkgrel=1
+pkgdesc="32-bit runtime libraries required by Steam (repacked from Arch multilib packages)"
+arch=('x86_64')
+url="https://github.com/sogga714/lfs-packages"
+license=('custom')
+depends=('lfs-base')
+options=('!strip' '!debug')
+install=lib32-steam.install
+# Arch multilib binaries; makepkg must not auto-extract them into one tree.
+source=(
+  "https://geo.mirror.pkgbuild.com/core/os/x86_64/lib32-gcc-libs-16.2.1+r23+gd564253eb6c8-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/core/os/x86_64/lib32-glibc-2.44+r78+gfcfb867c58ab-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-alsa-lib-1.2.16.1-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-alsa-plugins-1.2.12-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-brotli-1.2.1-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-bzip2-1.0.8-4-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-curl-8.23.0-2-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-dbus-1.16.4-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-e2fsprogs-1.47.4-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-expat-2.10.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-fontconfig-2:2.18.4-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-freetype2-2.15.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-glib2-2.90.2-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-gmp-6.3.0-2-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-gnutls-3.8.14-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-icu-78.3-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-json-c-0.19-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-keyutils-1.6.3-4-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-krb5-1.22.2-2-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libdrm-2.4.134-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libelf-0.197-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libffi-3.8.1-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libgcrypt-1.12.4-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libglvnd-1.7.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libgpg-error-1.61-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libidn2-2.3.8-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libldap-2.7.2-2-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libnghttp2-1.71.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libnghttp3-1.19.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libngtcp2-1.26.0-2-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libnm-1.58.1-2-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libpciaccess-0.19-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libpipewire-1:1.6.12-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libpng-1.6.59-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libpsl-0.21.5-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libssh2-1.11.1-6-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libtasn1-4.21.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libunistring-1.4.2-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libva-2.24.1-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libx11-1.8.14-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxau-1.0.12-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxcb-1.17.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxcrypt-4.5.2-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxcrypt-compat-4.5.2-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxdmcp-1.1.5-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxext-1.3.7-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxfixes-6.0.2-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxinerama-1.1.6-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxml2-2.15.4-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxshmfence-1.3.3-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxss-1.2.5-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-libxxf86vm-1.1.7-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-llvm-libs-1:23.1.5-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-lm_sensors-1:3.6.2-2-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-mesa-1:26.3.1-3-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-ncurses-6.6-2-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-nettle-4.0-2-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-nspr-4.41-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-nss-3.134-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-openssl-1:4.1.0-2-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-opus-1.6.1-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-p11-kit-0.26.6-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-pcre2-10.49-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-pipewire-1:1.6.12-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-spirv-tools-1:1.4.363.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-sqlite-3.54.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-systemd-262.2-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-util-linux-2.42.4-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-vulkan-icd-loader-1.4.363.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-wayland-1.26.0-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-xz-5.8.4-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-zlib-1.4-1-x86_64.pkg.tar.zst"
+  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-zstd-1.6.0-1-x86_64.pkg.tar.zst"
+)
+sha256sums=(
+  '21fde8d5c5fda174b0277515fb6e49a450763a9c8a05f1956f719779e459465a'
+  'a58a36181362579f3d2cedeb7d923821f8a5e119c2e0e562ffd4c86f539f0fb3'
+  'a07a21992354a49e8aa9e10923137e0a3971a273d97e033dc3b1d9b811feaa6b'
+  'bed31e16e7484c3d136448a946ebbddf8c19bd48510b44d68926af89e53197ed'
+  '6f4d45c343d431ae5dff73f0ded35cbaf274d4ecc18702375b9f0c32fd56f5df'
+  '27c19ebb610892343f891e162fbc688e0a1f964060e1a8d0da9366072aad3775'
+  '8ba876aac2c70ac7a1b52f27cc6dac55169b12b8ac8f525fd83b3e64b6f4c788'
+  '604a72475e644e0797977904ba13cc6d444f28e396ae43ec1cc6e5e00b6b7f0f'
+  '58dc4c8591dc59c83e4a3def23da6f235d0a6f37b2241753bced3b9c2cf6824b'
+  'b4124f4eb79430540c4c5ecbdd8bf5accfde60e00d02f139ac7f72a79e5b9ff1'
+  '3e495e95000fafffa5326fa2bb5849e4d42d838996c8d905ea7abfbe50d650f0'
+  '8d9b7161bb372e0011ea731a8ea2c628e9508010aef0af9a291a4d22293e010e'
+  'a77d11a3adee229c19b9e5e6b8f545c176782b454e863552730cc62d8bfcb4aa'
+  '84702af8700358c42232e8e499c71a4c19a06f25a182e3dd8c514e9852ca40db'
+  '312fb886a37ae09c4890c736cc780cd03a45895a16c0bdc1370dbcd6c10065ea'
+  '810db30f47576a5a01ebcb9d0964ba95104760067906a09b5f2b464059ddede2'
+  'dba23278ba7bf382f551857f0f9ba7b97dfce7771362f2ac7e05303561d61cb7'
+  '486dc55c72ef7579446d64d4debc2a4b465deae61d5ce4844c381964f87b737d'
+  '621f33eb3f394cae7eabdd1bfcfa7d833d72a64fdd4b74ddba46d31defa74959'
+  '02ac6a37bc9806ef90551401bd0b00214ded0339e9046e27d972d3df13ea7887'
+  '99d9a44198f0fad6bdbf05774f4d20d1f6acc005a2c135420e3ff4d3638e4c54'
+  'a7b9f13bc82e31b7f5432047638e3002c7ac4b76e97e349f7e00108716638931'
+  '0dd59383007e5fe8325766f48f73ca7ce773408661f588b608c7772e44bcd51b'
+  '37d25893487a797acd711c8f401a946f055a482a5666ccf4fb29230277cd184d'
+  '3897c33504c26add53869eae867f316be28298272ffe4c0cba2ab1296941e7ab'
+  '3936ad10e88f252a787c93be815aa3a2b6f2d05e170b00114091cf8d79febc3d'
+  '65de60bae16b792364088b257dbbc6a6899ff4e55af1c2d60cdc9687757294e4'
+  '208db9318dac017008a39da4e61ac02f753354c33c54eec43ea486a21977c655'
+  '547ba8c1a0b0304f83d1cf078b18bd61e9fdbddecc81863a8eba2cdbea2e4ccd'
+  '9362b91590f298a71a09a042f6fbd7a33d2ba07b0de207c5c207d3b861f8588d'
+  '20e20feb37caff93a3b7d47961933a26f5abdd130e65aa81d0fb296de0aa3ebc'
+  '96b2734f4487dd915b6e4741e74b530a69790f9d790ca3f846128366419e0847'
+  '794e829359d8f84fd8e48a50fe24fecb3297ef13050d038e7208a4677c256704'
+  'ff760b08dc01de6473f63803d9dbc3cb11ecb7c13772911df1d2332bae30c8ee'
+  '5b243a0224eb502a13d367e75174adeab6a9c91fdcd7e0f692d63c7ffdb68707'
+  'ebf7cafc5d738210697a90814af17b217624d42c4c22b3a1fc48d8144bae9f66'
+  '51579b4e0daace85d96d4dd7178be3c5566cc7d98bd2c2a8c46adad814ffbfcb'
+  'ee26b7d3dc63070bf1142bf99cfa1aa969f20d24f9e50fc9370d02cc5be4ee37'
+  '41953682c6011a57404bcb8b054c9199236d48dbfde6d89d164b8d5cbb4af67e'
+  'eb2f9f0e1620cd4268f10be0d84e0c075217c058ecfd2d48b47e4e6ee24427fd'
+  '00b53639b5a586863df8eadaf5801150ab07c80264be9b1ccb320f710e9b4c05'
+  '8f9cef88f33bac2f383ec96da50c3461f8bc5b58e79686a4334d76e2e0aa5b6e'
+  '3bae1d5f5a274fcec8e78dbc7edeef6bfebb1e2a4458e3cb7178e1ec7f034729'
+  '3bb257499bf03a72046aded454fd11cf5a909e6fb719985cd2a28e53c4138110'
+  '047b50d4ba112eef01b3e2eecc6d934093c2202d8981067c01dac811f8862285'
+  '732b539ee274f429a8fee699b136617c22cc7603d5997d002fa8161a79489483'
+  'e3e29d1fadb0fe59f00cace8a5ba4df95e06033f9094841c0e56bc7fdb3e21ff'
+  '6cc85b950852419929994e7832f36cd4fa900023b9fa6127ae945bfa74f60c1a'
+  'abefa74ff8e1501b8db68f395c70d75cedb7b01198813607cb08991ef2f83e23'
+  '988dc4d5fdf31b1feb3c21eb9d92b73fb20d683b8a4af583f52d3cc4b294a033'
+  '4d69307452bf52b504c7d03b7a90b01da113fa1fc547d1ee67345330c7108c3e'
+  '0f568950f143352cc7c930185f6acef1c43fd301e52adf345ac7c1e3349db8ad'
+  'bdf4fe6797d1792a86e295c28d2b67a1a018257d633c06f2e61f14128cd57d2c'
+  '0d2e75d99503602b0b339a32ada558d969eb9647d29be5464d7a037c49308394'
+  '503ac4e3c1f5da207b88f0deee99a94a136cbac68adc09d07f1cd7fa14d7ead5'
+  'fb0d062ed50c6607f2c90fbff4a432251ce00b1ceb5621e5277d1ada6d1828b7'
+  '3f596e6686a6b294d4b445bb575689ecc26ca06616d649497d5e5d6674898544'
+  'a8bada3e345a30d4e0c48b1c369f0536c1c25b121ab62748484769cce21e3a31'
+  '9240ebd79e5ea9f2e129e860c365591e4f8fa0d28b6f2a8bd105eb253a811e80'
+  'd551bcbafeb9be42dd6949dfee7aea98d3a7ce4305100d84cf163b20ec39887e'
+  '6af0da465b6d8ea20aa65bc7a9f079799d3d405c0a0e89c80852872225a3bc01'
+  'cab8b1a748a7d190ce85fa2f4f41ae3e1bd882ae7d75d6cc4536c862c810f25f'
+  '301a39c5689d18107d72693180e6554f64832d97bf9985179e436894bc078c5c'
+  'e369014103cf351bc9969df464da22ecf6849cf61747b3ded9cf28bcb1f111ca'
+  'd7ee4259e16da620b2a71710fa9278dca30d621a47b610269404456ac813796e'
+  'e4d21555f2c7807525d52ba1b1eddf95f6cff7966af7a2e18fd053f84b786e18'
+  'f3631dfcc2981f611dc9dc2b96228195fb33f9a5c2e6af6348896617c3ea86c7'
+  '549da0babbcc12ac5a2901a1f1871f61ebea304b5407b3a2230266beb69240f0'
+  '5f614547d9052ad414f0d3d352bcba6f55222d73207264ac348f9fb42fb5e4bf'
+  'edffef2d66b7365425e055b72af4e73857e1e67ccbd718166f72127ab80c9393'
+  'c29aea78d888f816f45c0876ae41ee29afb07f56f20e383fd66782849791760a'
+  '7373327b9d657830e59aed4789af578207eb32e86a2582d07244682c1c86832a'
+  'bb18afc71b41db08e3c04f97b52eade14d69eac673b4ce99170991b9d50c4908'
+)
+noextract=("${source[@]##*/}")
+
+build() {
+  mkdir -p stage
+  for f in "${source[@]}"; do
+    tar --zstd -xf "$srcdir/${f##*/}" -C stage
+  done
+}
+
+package() {
+  install -d "$pkgdir/usr/lib32" "$pkgdir/usr/lib" "$pkgdir/etc/ld.so.conf.d"
+  cp -a stage/usr/lib32/. "$pkgdir/usr/lib32/"
+  ln -s ../lib32/ld-linux.so.2 "$pkgdir/usr/lib/ld-linux.so.2"
+  install -m644 stage/etc/ld.so.conf.d/lib32-glibc.conf \
+    "$pkgdir/etc/ld.so.conf.d/lib32-glibc.conf"
+}

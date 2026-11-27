@@ -1,0 +1,30 @@
+pkgname=steam
+pkgver=1.0.0.87
+pkgrel=1
+pkgdesc="Valve's digital software delivery system"
+arch=('x86_64')
+url="https://store.steampowered.com"
+license=('LicenseRef-steam-subscriber-agreement')
+depends=('lib32-steam' 'lib32-nvidia-utils' 'bash' 'coreutils' 'curl' 'dbus' 'xz' 'tar')
+provides=('steam-launcher')
+conflicts=('steam-launcher')
+options=('!strip' '!debug')
+source=("steam-$pkgver.tar.gz::https://repo.steampowered.com/steam/archive/beta/steam_$pkgver.tar.gz")
+sha256sums=('649375d2f9377f8009aaf3e2ff09978041eb9114897d9c5a3886f1d82e27ba1f')
+
+package() {
+  cd steam-launcher
+  make PREFIX=/usr DESTDIR="$pkgdir" \
+    install-bin install-docs install-icons install-bootstrap install-desktop install-appdata
+
+  # Steam's Debian dependency helper is meaningless here.
+  ln -sf /usr/bin/true "$pkgdir/usr/bin/steamdeps"
+
+  install -d "$pkgdir/usr/lib/udev/rules.d"
+  install -m644 subprojects/steam-devices/60-steam-input.rules \
+    subprojects/steam-devices/60-steam-vr.rules \
+    "$pkgdir/usr/lib/udev/rules.d/"
+
+  install -d "$pkgdir/usr/share/licenses/steam"
+  install -m644 steam_subscriber_agreement.txt "$pkgdir/usr/share/licenses/steam/"
+}
