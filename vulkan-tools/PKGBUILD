@@ -1,0 +1,29 @@
+pkgname=vulkan-tools
+pkgver=1.4.363.0
+pkgrel=1
+pkgdesc="Vulkan tools and utilities"
+arch=('x86_64')
+url="https://www.vulkan.org/"
+license=('Apache-2.0')
+depends=('glibc' 'gcc-libs' 'libx11' 'libxcb' 'vulkan-icd-loader' 'wayland')
+makedepends=('cmake' 'ninja' 'glslang' 'vulkan-headers')
+source=("Vulkan-Tools-$pkgver.tar.gz::https://github.com/KhronosGroup/Vulkan-Tools/archive/refs/tags/vulkan-sdk-$pkgver.tar.gz")
+sha256sums=('6cbeb83294434e636a0c78760f1a6dfe3e50c1bab0cffa154603ce73e70508f1')
+
+build() {
+  cd "Vulkan-Tools-vulkan-sdk-$pkgver"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_SYSCONFDIR=/etc \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
+    -DBUILD_ICD=OFF \
+    -DBUILD_CUBE=ON \
+    -DBUILD_VULKANINFO=ON
+  cmake --build build
+}
+
+package() {
+  cd "Vulkan-Tools-vulkan-sdk-$pkgver"
+  DESTDIR="$pkgdir" cmake --install build
+}

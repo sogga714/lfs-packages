@@ -1,0 +1,29 @@
+pkgname=glslang
+pkgver=1.4.363.0
+pkgrel=1
+pkgdesc="OpenGL and OpenGL ES shader front end and validator"
+arch=('x86_64')
+url="https://github.com/KhronosGroup/glslang"
+license=('BSD-3-Clause')
+depends=('glibc' 'gcc-libs')
+makedepends=('cmake' 'ninja')
+source=("glslang-$pkgver.tar.gz::https://github.com/KhronosGroup/glslang/archive/refs/tags/vulkan-sdk-$pkgver.tar.gz")
+sha256sums=('cda24ec765e6d2845d106b7caa593f34127195a88524cf87821ff0088fb6edec')
+
+build() {
+  cd "glslang-vulkan-sdk-$pkgver"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
+    -DENABLE_OPT=OFF \
+    -DBUILD_SHARED_LIBS=ON \
+    -DGLSLANG_TESTS=OFF
+  cmake --build build
+}
+
+package() {
+  cd "glslang-vulkan-sdk-$pkgver"
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

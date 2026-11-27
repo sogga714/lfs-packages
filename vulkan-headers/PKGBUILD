@@ -1,0 +1,26 @@
+pkgname=vulkan-headers
+pkgver=1.4.363.0
+pkgrel=1
+pkgdesc="Vulkan header files and API registry"
+arch=('x86_64')
+url="https://www.vulkan.org/"
+license=('Apache-2.0 OR MIT')
+depends=('lfs-base')
+makedepends=('cmake' 'ninja')
+source=("Vulkan-Headers-$pkgver.tar.gz::https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-$pkgver.tar.gz")
+sha256sums=('4a078be12bef21cfebc09d878b77a63cff9d68f899254a0b00d0e37ef73e7f7e')
+
+build() {
+  cd "Vulkan-Headers-vulkan-sdk-$pkgver"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON
+  cmake --build build
+}
+
+package() {
+  cd "Vulkan-Headers-vulkan-sdk-$pkgver"
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 LICENSES/MIT.txt "$pkgdir/usr/share/licenses/$pkgname/MIT.txt"
+}

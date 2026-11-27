@@ -1,0 +1,21 @@
+pkgname=mesa-utils
+pkgver=9.0.0
+pkgrel=1
+pkgdesc="Essential Mesa utilities"
+arch=('x86_64')
+url="https://www.mesa3d.org/"
+license=('MIT')
+depends=(
+  'glibc' 'libglvnd' 'libdecor' 'libdrm' 'libx11' 'libxcb'
+  'libxkbcommon' 'libxkbcommon-x11' 'vulkan-icd-loader' 'wayland'
+)
+options=('!strip' '!debug')
+provides=('eglinfo' 'glxinfo' 'glxgears' 'vkgears')
+source=("mesa-utils-$pkgver-7-x86_64.pkg.tar.zst::https://geo.mirror.pkgbuild.com/extra/os/x86_64/mesa-utils-$pkgver-7-x86_64.pkg.tar.zst")
+sha256sums=('2433deec3f9b3c166c1976ea0cecf1de9466a5b55525df9b6a0cf273b4747fc1')
+noextract=("${source[@]##*/}")
+
+package() {
+  tar --zstd -xf "$srcdir/${source[0]##*/}" -C "$pkgdir" \
+    --exclude='.PKGINFO' --exclude='.BUILDINFO' --exclude='.MTREE'
+}

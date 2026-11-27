@@ -1,0 +1,18 @@
+pkgname=libxkbcommon-x11
+pkgver=1.13.2
+pkgrel=1
+pkgdesc="Keyboard handling library using XKB data (X11 support)"
+arch=('x86_64')
+url="https://xkbcommon.org/"
+license=('MIT')
+depends=('glibc' 'libxcb' 'libxkbcommon')
+options=('!strip' '!debug')
+provides=('libxkbcommon-x11.so')
+source=("libxkbcommon-x11-$pkgver-1-x86_64.pkg.tar.zst::https://geo.mirror.pkgbuild.com/extra/os/x86_64/libxkbcommon-x11-$pkgver-1-x86_64.pkg.tar.zst")
+sha256sums=('350c1f367caed92abdb1c5d230b57cf46dd75b77d27c13ea7b152947fda62508')
+noextract=("${source[@]##*/}")
+
+package() {
+  tar --zstd -xf "$srcdir/${source[0]##*/}" -C "$pkgdir" \
+    --exclude='.PKGINFO' --exclude='.BUILDINFO' --exclude='.MTREE'
+}

@@ -1,0 +1,54 @@
+pkgname=gamemode
+pkgver=1.8.2
+pkgrel=1
+pkgdesc="Daemon/lib combo for temporary game optimisations"
+arch=('x86_64')
+url="https://github.com/FeralInteractive/gamemode"
+license=('BSD-3-Clause')
+depends=('glibc' 'gcc-libs' 'dbus' 'libinih')
+makedepends=('meson' 'ninja')
+provides=('libgamemode.so' 'libgamemodeauto.so')
+source=("gamemode-$pkgver.tar.gz::https://github.com/FeralInteractive/gamemode/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('2b4a20894822caf04767af6a1601130d6b718fc30b8a77895607341b1674740f')
+
+prepare() {
+  cd "gamemode-$pkgver"
+  sed -i "s/choices: \['systemd', 'elogind', 'no-daemon'\]/choices: ['systemd', 'elogind', 'basu', 'no-daemon']/" meson_options.txt
+  python3 - <<'PY'
+p = 'meson.build'
+s = open(p).read()
+old = "    sd_bus_dep = dependency('libelogind')"
+new = "    sd_bus_dep = dependency('libelogind')\nelif sd_bus_provider == 'basu'\n    sd_bus_dep = dependency('basu')"
+s = s.replace(old, new, 1)
+open(p, 'w').write(s)
+PY
+  cat > daemon/gamemode-sd-compat.h <<'EOF'
+#pragma once
+#define sd_notify(...) 0
+#define sd_notifyf(...) 0
+EOF
+  sed -i \
+    -e 's|#include <elogind/sd-bus.h>|#include <basu/sd-bus.h>|' \
+    -e 's|#include <elogind/sd-daemon.h>|#include "gamemode-sd-compat.h"|' \
+    -e 's|#include <systemd/sd-bus.h>|#include <basu/sd-bus.h>|' \
+    -e 's|#include <systemd/sd-daemon.h>.*|#include "gamemode-sd-compat.h"|' \
+    daemon/gamemode-dbus.c daemon/gamemode-context.c daemon/gamemoded.c
+}
+
+build() {
+  cd "gamemode-$pkgver"
+  meson setup build --prefix=/usr --libexecdir=/usr/lib/gamemode \
+    --buildtype=release \
+    -Dwith-sd-bus-provider=basu \
+    -Dwith-systemd-user-unit=false \
+    -Dwith-systemd-group=false \
+    -Dwith-examples=false \
+    -Dwith-util=true
+  meson compile -C build
+}
+
+package() {
+  cd "gamemode-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+  install -Dm644 LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE.txt"
+}

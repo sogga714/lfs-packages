@@ -1,0 +1,79 @@
+pkgname=gamescope
+pkgver=3.17.0
+pkgrel=1
+pkgdesc="SteamOS session compositing window manager"
+arch=('x86_64')
+url="https://github.com/ValveSoftware/gamescope"
+license=('BSD-2-Clause' 'BSD-3-Clause' 'LicenseRef-Reshade')
+depends=(
+  'glibc' 'gcc-libs' 'vulkan-icd-loader'
+  'libdecor' 'libxres' 'libxmu' 'luajit'
+  'libdrm' 'libinput' 'libpipewire' 'libx11' 'libxcb'
+  'libxcomposite' 'libxcursor' 'libxdamage' 'libxext' 'libxfixes'
+  'libxi' 'libxkbcommon' 'libxrender' 'libxtst' 'libxxf86vm'
+  'libxrandr' 'pixman' 'wayland' 'libcap' 'libudev'
+  'libdisplay-info' 'libliftoff' 'libseat' 'hwdata' 'xwayland'
+)
+makedepends=('meson' 'ninja' 'glslang' 'vulkan-headers' 'wayland-protocols')
+source=(
+  "gamescope-$pkgver.tar.gz::https://github.com/ValveSoftware/gamescope/archive/refs/tags/$pkgver.tar.gz"
+  "glm-0af55cc.tar.gz::https://github.com/g-truc/glm/archive/0af55ccecd98d4e5a8d1fad7de25ba429d60e863.tar.gz"
+  "stb-5736b15.tar.gz::https://github.com/nothings/stb/archive/5736b15f7ea0ffb08dd38af21067c314d6a3aae9.tar.gz"
+  "vkroots-20733b9.tar.gz::https://github.com/Joshua-Ashton/vkroots/archive/20733b938267dcac60f6ac105dbb757f9cc8df9c.tar.gz"
+  "reshade-696b14c.tar.gz::https://github.com/Joshua-Ashton/reshade/archive/696b14cd6006ae9ca174e6164450619ace043283.tar.gz"
+  "SPIRV-Headers-d790ced.tar.gz::https://github.com/KhronosGroup/SPIRV-Headers/archive/d790ced752b5bfc06b6988baadef6eb2d16bdf96.tar.gz"
+  "libliftoff-8b08dc1.tar.gz::https://gitlab.freedesktop.org/emersion/libliftoff/-/archive/8b08dc1c14fd019cc90ddabe34ad16596b0691f4/libliftoff-8b08dc1c14fd019cc90ddabe34ad16596b0691f4.tar.gz"
+  "libdisplay-info-c67a3e9.tar.gz::https://gitlab.freedesktop.org/emersion/libdisplay-info/-/archive/c67a3e9bedb05ab61c7443704a1a107e76254595/libdisplay-info-c67a3e9bedb05ab61c7443704a1a107e76254595.tar.gz"
+  "wlroots-d783533.tar.gz::https://gitlab.freedesktop.org/wlroots/wlroots/-/archive/d783533489e1f75d6886c2ab5c5960090ef268f8/wlroots-d783533489e1f75d6886c2ab5c5960090ef268f8.tar.gz"
+)
+sha256sums=(
+  '77d96c2c68c7a98dd4e0b951407fa23dfb4fc30632d5ee740471c7d612f288e0'
+  'e7f187d83523f505eb38dd25d297ea6c0d4ed856d733e808f18253f5a8fa88a0'
+  'd00921d49b06af62aa6bfb97c1b136bec661dd11dd4eecbcb0da1f6da7cedb4c'
+  '863ee36f80faa84d28e1f73b588f6f52d391d210267938a57f7a8fa14b9fd1ce'
+  '3aa6feda7773cc8ffa8fb012fe95e6207c776101e29198d0e0d34a0c5e339f6a'
+  '90141b3f6261dba643fe546d56b4539e61fe40e307c5c3b9985ea9fa0622ac3f'
+  '8de28aee6f90f47b7fc7037dcd2360166197c0b5d2033f3afdbd34f2ea1bf216'
+  '34f2109f3ba5a56f4e12062210261c98214f32b5568684311aa029da518bf2fd'
+  'd4d7c5f4ff5729d5eff33859b58ab7ced812aca54367b75ecbdaf9aae448fff6'
+)
+
+prepare() {
+  cd "gamescope-$pkgver"
+  rm -rf subprojects/glm subprojects/stb subprojects/vkroots \
+    subprojects/libdisplay-info subprojects/libliftoff subprojects/wlroots \
+    src/reshade thirdparty/SPIRV-Headers
+  ln -s "$srcdir/glm-0af55ccecd98d4e5a8d1fad7de25ba429d60e863" subprojects/glm
+  ln -s "$srcdir/stb-5736b15f7ea0ffb08dd38af21067c314d6a3aae9" subprojects/stb
+  ln -s "$srcdir/vkroots-20733b938267dcac60f6ac105dbb757f9cc8df9c" subprojects/vkroots
+  ln -s "$srcdir/libliftoff-8b08dc1c14fd019cc90ddabe34ad16596b0691f4" subprojects/libliftoff
+  ln -s "$srcdir/libdisplay-info-c67a3e9bedb05ab61c7443704a1a107e76254595" subprojects/libdisplay-info
+  ln -s "$srcdir/wlroots-d783533489e1f75d6886c2ab5c5960090ef268f8" subprojects/wlroots
+  ln -s "$srcdir/reshade-696b14cd6006ae9ca174e6164450619ace043283" src/reshade
+  ln -s "$srcdir/SPIRV-Headers-d790ced752b5bfc06b6988baadef6eb2d16bdf96" thirdparty/SPIRV-Headers
+  cp subprojects/packagefiles/glm/meson.build subprojects/glm/meson.build
+  cp subprojects/packagefiles/stb/meson.build subprojects/stb/meson.build
+}
+
+build() {
+  cd "gamescope-$pkgver"
+  export PKG_CONFIG_PATH="/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig"
+  meson setup build --prefix=/usr --buildtype=release \
+    -Dforce_fallback_for=glm,stb,wlroots,libdisplay-info,libliftoff,vkroots \
+    -Dpipewire=enabled \
+    -Ddrm_backend=enabled \
+    -Dsdl2_backend=disabled \
+    -Davif_screenshots=disabled \
+    -Dinput_emulation=disabled \
+    -Denable_openvr_support=false \
+    -Denable_zenity=false \
+    -Denable_tests=false \
+    -Dbenchmark=disabled
+  meson compile -C build
+}
+
+package() {
+  cd "gamescope-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build --skip-subprojects
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

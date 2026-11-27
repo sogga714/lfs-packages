@@ -1,0 +1,21 @@
+pkgname=luajit
+pkgver=2.1.1795687819+3bfb8fa
+pkgrel=1
+pkgdesc="Just-in-time compiler and drop-in replacement for Lua 5.1"
+arch=('x86_64')
+url="https://luajit.org/"
+license=('MIT')
+depends=('glibc' 'gcc-libs')
+source=("LuaJIT-3bfb8fa.tar.gz::https://github.com/LuaJIT/LuaJIT/archive/3bfb8fa.tar.gz")
+sha256sums=('f0e00513033fce2bc2b7b8b7d14c47ed5ea079e1dd11031583b8b908f676a1e8')
+
+build() {
+  cd LuaJIT-3bfb8fa*/
+  make amalg PREFIX=/usr BUILDMODE=dynamic TARGET_STRIP=" @:"
+}
+
+package() {
+  cd LuaJIT-3bfb8fa*/
+  make install DESTDIR="$pkgdir" PREFIX=/usr
+  install -Dm644 COPYRIGHT "$pkgdir/usr/share/licenses/$pkgname/COPYRIGHT"
+}

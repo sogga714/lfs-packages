@@ -1,0 +1,18 @@
+pkgname=lib32-mangohud
+pkgver=0.8.4
+pkgrel=1
+pkgdesc="MangoHud Vulkan overlay layer (32-bit)"
+arch=('x86_64')
+url="https://github.com/flightlessmango/MangoHud"
+license=('MIT')
+depends=('lib32-steam')
+provides=('lib32-libMangoHud.so')
+options=('!strip' '!debug')
+source=("lib32-mangohud-$pkgver-1-x86_64.pkg.tar.zst::https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-mangohud-$pkgver-1-x86_64.pkg.tar.zst")
+sha256sums=('0418b5faf05b7e6aa6cb65251c53380b32717b8a29086eb6d1a811b1910361c1')
+noextract=("${source[@]##*/}")
+
+package() {
+  tar --zstd -xf "$srcdir/${source[0]##*/}" -C "$pkgdir" \
+    --exclude='.PKGINFO' --exclude='.BUILDINFO' --exclude='.MTREE'
+}

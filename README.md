@@ -60,6 +60,22 @@ X11 compatibility:
 
 Gaming:
 
+- `vulkan-headers`, `vulkan-icd-loader`, `lib32-vulkan-icd-loader`,
+  `vulkan-tools` — Vulkan SDK 1.4.363 headers, loader, 32-bit loader and
+  `vulkaninfo`/`vkcube` tools.
+- `gamescope` — SteamOS session compositing window manager, built with the
+  DRM, PipeWire and Gamescope WSI layer; SDL2, AVIF and libei input emulation
+  are disabled.
+- `gamemode`, `lib32-gamemode` — GameMode client libraries and daemon. The
+  daemon uses `basu` for sd-bus on this SysV system; no systemd unit is
+  installed.
+- `mangohud`, `lib32-mangohud` — Vulkan/OpenGL performance overlay.
+- `nvtop` — GPU process monitor for NVIDIA, AMD, Intel and other DRM GPUs.
+- `pciutils` — `lspci`, `setpci` and PCI access library.
+- `mesa-utils` — `glxinfo`, `eglinfo`, `glxgears`, `vkgears` and friends.
+- `glslang`, `libdecor`, `libxres`, `libxmu`, `libice`, `libsm`, `libxt`,
+  `luajit`, `libxkbcommon-x11`, `xcb-util-wm` — supporting libraries for the
+  gaming stack.
 - `lib32-steam` — 32-bit runtime stack for Steam (glibc, X11, Mesa/Vulkan,
   audio, NSS; repacked from Arch multilib binaries).
 - `lib32-nvidia-utils` — 32-bit NVIDIA userspace libraries matching the

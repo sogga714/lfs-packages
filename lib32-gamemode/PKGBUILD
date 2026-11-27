@@ -1,0 +1,18 @@
+pkgname=lib32-gamemode
+pkgver=1.8.2
+pkgrel=1
+pkgdesc="Gamemode 32-bit client libraries"
+arch=('x86_64')
+url="https://github.com/FeralInteractive/gamemode"
+license=('BSD-3-Clause')
+depends=('lib32-steam')
+provides=('lib32-libgamemode.so' 'lib32-libgamemodeauto.so')
+options=('!strip' '!debug')
+source=("lib32-gamemode-$pkgver-1-x86_64.pkg.tar.zst::https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-gamemode-$pkgver-1-x86_64.pkg.tar.zst")
+sha256sums=('9f3f9a91a792b1a65428ac3b7bb04c02d44c64e72c119e7c2b152c92a430391e')
+noextract=("${source[@]##*/}")
+
+package() {
+  tar --zstd -xf "$srcdir/${source[0]##*/}" -C "$pkgdir" \
+    --exclude='.PKGINFO' --exclude='.BUILDINFO' --exclude='.MTREE'
+}

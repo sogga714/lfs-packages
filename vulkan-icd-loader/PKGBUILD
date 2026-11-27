@@ -1,0 +1,28 @@
+pkgname=vulkan-icd-loader
+pkgver=1.4.363.0
+pkgrel=1
+pkgdesc="Vulkan Installable Client Driver (ICD) Loader"
+arch=('x86_64')
+url="https://www.vulkan.org/"
+license=('Apache-2.0')
+depends=('glibc' 'libx11' 'libxrandr' 'wayland')
+makedepends=('cmake' 'ninja' 'vulkan-headers')
+provides=('libvulkan.so')
+source=("Vulkan-Loader-$pkgver.tar.gz::https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-$pkgver.tar.gz")
+sha256sums=('941eff558fc74f248745fb7df367640cf89a8457f216dae498a74ae14b6ba6f7')
+
+build() {
+  cd "Vulkan-Loader-vulkan-sdk-$pkgver"
+  cmake -S . -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_SYSCONFDIR=/etc \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
+    -DBUILD_TESTS=OFF
+  cmake --build build
+}
+
+package() {
+  cd "Vulkan-Loader-vulkan-sdk-$pkgver"
+  DESTDIR="$pkgdir" cmake --install build
+}

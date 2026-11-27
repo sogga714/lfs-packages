@@ -1,6 +1,6 @@
 pkgname=lfs-base
 pkgver=1
-pkgrel=12
+pkgrel=14
 pkgdesc="LFS base system meta package for pacman dependency resolution"
 arch=('x86_64')
 url="https://github.com/sogga714/lfs-packages"
@@ -71,6 +71,22 @@ provides=(
   'python=3.14.7'
   'python-packaging=26.3'
   'python-pip=26.2.1'
+  'hwdata=0.410'
+  'libxcomposite=0.4.7'
+  'libxcursor=1.2.3'
+  'libxdamage=1.1.7'
+  'libxfixes=6.0.2'
+  'libxi=1.8.4'
+  'libxrender=0.9.13'
+  'libxtst=1.2.6'
+  'libxxf86vm=1.1.7'
+  'libxrandr=1.5.5'
+  'pixman=0.46.4'
+  'libdisplay-info=0.4.0'
+  'libliftoff=0.5.0'
+  'libseat=0.9.3'
+  'lib32-glibc=2.44'
+  'libinih=62'
 )
 options=('!strip')
 package() {
