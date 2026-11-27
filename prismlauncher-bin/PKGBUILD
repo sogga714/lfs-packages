@@ -1,0 +1,40 @@
+pkgname=prismlauncher-bin
+pkgver=11.1.1
+pkgrel=1
+pkgdesc="A custom launcher for Minecraft (Qt6 portable release)"
+arch=('x86_64')
+url="https://prismlauncher.org"
+license=('GPL-3.0-only')
+depends=('glibc')
+provides=('prismlauncher')
+conflicts=('prismlauncher')
+options=('!strip' '!debug')
+source=("PrismLauncher-Linux-Qt6-Portable-$pkgver.tar.gz::https://github.com/PrismLauncher/PrismLauncher/releases/download/$pkgver/PrismLauncher-Linux-Qt6-Portable-$pkgver.tar.gz")
+sha256sums=('e21949a8101c1803dbc6f67a2cdad48ba80ede1c133f0d1f2a89da07af09e823')
+
+package() {
+  install -d "$pkgdir/opt/prismlauncher"
+  cp -a bin etc lib share shared sharun manifest.txt "$pkgdir/opt/prismlauncher/"
+
+  install -d "$pkgdir/usr/bin" "$pkgdir/usr/share/applications"
+  install -d "$pkgdir/usr/share/icons/hicolor/scalable/apps"
+  install -d "$pkgdir/usr/share/icons/hicolor/256x256/apps"
+  install -d "$pkgdir/usr/share/mime/packages"
+  install -d "$pkgdir/usr/share/metainfo"
+
+  cat > "$pkgdir/usr/bin/prismlauncher" <<'EOF'
+#!/bin/sh
+exec /opt/prismlauncher/bin/prismlauncher "$@"
+EOF
+  chmod 755 "$pkgdir/usr/bin/prismlauncher"
+
+  install -m644 share/applications/org.prismlauncher.PrismLauncher.desktop \
+    "$pkgdir/usr/share/applications/"
+  install -m644 share/icons/hicolor/scalable/apps/org.prismlauncher.PrismLauncher.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/"
+  install -m644 share/icons/hicolor/256x256/apps/org.prismlauncher.PrismLauncher.png \
+    "$pkgdir/usr/share/icons/hicolor/256x256/apps/"
+  install -m644 share/mime/packages/org.prismlauncher.PrismLauncher.xml \
+    "$pkgdir/usr/share/mime/packages/" 2>/dev/null || true
+  install -m644 share/metainfo/*.metainfo.xml "$pkgdir/usr/share/metainfo/" 2>/dev/null || true
+}

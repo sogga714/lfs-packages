@@ -31,6 +31,8 @@ Core / shell:
 - `pacman-contrib` — `paccache`, `checkupdates`, `pactree`.
 - `wl-clipboard`, `cliphist-bin`, `grim`, `slurp`, `fnott`, `playerctl`,
   `wlr-randr`, `yambar` — Wayland desktop utilities.
+- `prismlauncher-bin` — Prism Launcher for Minecraft (self-contained Qt6
+  portable bundle; provides `prismlauncher`).
 
 Waybar and its build chain:
 
