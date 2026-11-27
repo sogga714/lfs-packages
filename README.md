@@ -30,7 +30,7 @@ Core / shell:
 - `fetch` — animated 3D terminal fetch; uses fastfetch logos.
 - `cmatrix` — curses-based scrolling "Matrix"-like screen.
 - `pacman-contrib` — `paccache`, `checkupdates`, `pactree`.
-- `wl-clipboard`, `cliphist-bin`, `grim`, `slurp`, `fnott`, `playerctl`,
+- `wl-clipboard`, `cliphist-bin`, `grim`, `slurp`, `fnott`, `mako`, `playerctl`,
   `wlr-randr`, `yambar` — Wayland desktop utilities.
 - `prismlauncher-bin` — Prism Launcher for Minecraft (self-contained Qt6
   portable bundle; provides `prismlauncher`).
