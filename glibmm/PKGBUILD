@@ -1,5 +1,5 @@
 pkgname=glibmm
-pkgver=2.66.9
+pkgver=2.66.10
 pkgrel=1
 pkgdesc="C++ bindings for GLib"
 arch=('x86_64')
@@ -7,7 +7,7 @@ url="https://www.gtkmm.org/"
 license=('LGPL-2.1-or-later')
 depends=('glib2' 'glibc' 'libsigc++' 'libstdc++' 'libgcc' 'perl')
 source=("glibmm-$pkgver.tar.xz::https://download.gnome.org/sources/glibmm/2.66/glibmm-$pkgver.tar.xz")
-sha256sums=('5a026e5602085307c7dcb72b71b07261c40f80914277bef5f8d7f2ecab739bec')
+sha256sums=('2b61780203aed98e701d3ea57c8f353e7c8ada9706a79be782f6c5153dd035c0')
 
 build() {
   cd "glibmm-$pkgver"
