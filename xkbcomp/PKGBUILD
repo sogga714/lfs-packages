@@ -1,0 +1,14 @@
+pkgname=xkbcomp
+pkgver=1.5.0
+pkgrel=1
+pkgdesc="XKB keyboard description compiler"
+arch=('x86_64')
+url="https://xorg.freedesktop.org"
+license=('custom')
+depends=('libxkbfile' 'libx11')
+makedepends=('xorg-util-macros')
+options=('!strip')
+source=("https://xorg.freedesktop.org/archive/individual/app/xkbcomp-$pkgver.tar.xz")
+sha256sums=('2ac31f26600776db6d9cd79b3fcd272263faebac7eb85fb2f33c7141b8486060')
+build() { cd "$pkgname-$pkgver"; ./configure --prefix=/usr; make; }
+package() { cd "$pkgname-$pkgver"; make DESTDIR="$pkgdir" install; }

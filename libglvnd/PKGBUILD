@@ -1,0 +1,18 @@
+pkgname=libglvnd
+pkgver=1.7.0
+pkgrel=1
+pkgdesc="The GL Vendor-Neutral Dispatch library"
+arch=('x86_64')
+url="https://gitlab.freedesktop.org/glvnd/libglvnd"
+license=('MIT')
+depends=('libx11' 'libxext' 'xorgproto')
+makedepends=()
+options=('!strip')
+source=("https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v$pkgver/libglvnd-v$pkgver.tar.gz")
+sha256sums=('2b6e15b06aafb4c0b6e2348124808cbd9b291c647299eaaba2e3202f51ff2f3d')
+build() {
+  cd "libglvnd-v$pkgver"
+  meson setup build --prefix=/usr --libdir=/usr/lib -Dx11=enabled -Dglx=enabled
+  meson compile -C build
+}
+package() { cd "libglvnd-v$pkgver"; DESTDIR="$pkgdir" meson install -C build; }

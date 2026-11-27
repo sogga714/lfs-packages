@@ -1,0 +1,13 @@
+pkgname=xorgproto
+pkgver=2026.1
+pkgrel=1
+pkgdesc="X.Org protocol headers"
+arch=('x86_64')
+url="https://xorg.freedesktop.org"
+license=('custom')
+depends=('xorg-util-macros')
+options=('!strip')
+source=("https://xorg.freedesktop.org/archive/individual/proto/xorgproto-$pkgver.tar.xz")
+sha256sums=('f9bfe4a9ed8c8ab9d2a3b0d49797f046052dadd06b7a8b45dbffaffb137e8290')
+build() { cd "$pkgname-$pkgver"; meson setup build --prefix=/usr; meson compile -C build; }
+package() { cd "$pkgname-$pkgver"; DESTDIR="$pkgdir" meson install -C build; }

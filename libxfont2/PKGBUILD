@@ -1,0 +1,14 @@
+pkgname=libxfont2
+pkgver=2.0.10
+pkgrel=1
+pkgdesc="X11 font rasterisation library"
+arch=('x86_64')
+url="https://xorg.freedesktop.org"
+license=('custom')
+depends=('freetype2' 'libfontenc' 'xorgproto' 'zlib')
+makedepends=('xorg-util-macros')
+options=('!strip')
+source=("https://xorg.freedesktop.org/archive/individual/lib/libXfont2-$pkgver.tar.xz")
+sha256sums=('cef1f4ad9cd69f439bb1ac484bdc8f9d7f8e70215b92d8ca86b96e31513e5f9c')
+build() { cd "libXfont2-$pkgver"; ./configure --prefix=/usr --disable-static; make; }
+package() { cd "libXfont2-$pkgver"; make DESTDIR="$pkgdir" install; }

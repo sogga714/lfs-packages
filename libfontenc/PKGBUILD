@@ -1,0 +1,14 @@
+pkgname=libfontenc
+pkgver=1.1.10
+pkgrel=1
+pkgdesc="X11 font encoding library"
+arch=('x86_64')
+url="https://xorg.freedesktop.org"
+license=('MIT')
+depends=('zlib' 'xorgproto')
+makedepends=('xorg-util-macros')
+options=('!strip')
+source=("https://xorg.freedesktop.org/archive/individual/lib/libfontenc-$pkgver.tar.xz")
+sha256sums=('daa186a49e3cc2b6fc585ca09971351e6f010f618abc6a164eda82e42e4aa4d6')
+build() { cd "$pkgname-$pkgver"; ./configure --prefix=/usr --disable-static; make; }
+package() { cd "$pkgname-$pkgver"; make DESTDIR="$pkgdir" install; }

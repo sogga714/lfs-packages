@@ -1,0 +1,14 @@
+pkgname=libtirpc
+pkgver=1.3.8
+pkgrel=1
+pkgdesc="Transport-independent RPC library"
+arch=('x86_64')
+url="https://git.linux-nfs.org/?p=steved/libtirpc.git"
+license=('BSD')
+depends=('glibc')
+makedepends=()
+options=('!strip')
+source=("https://downloads.sourceforge.net/sourceforge/libtirpc/libtirpc-$pkgver.tar.bz2")
+sha256sums=('8839959bfcc7a0f4c609d8e4f53f1c67ae33de23775ec35beb39ff15adf11920')
+build() { cd "$pkgname-$pkgver"; ./configure --prefix=/usr --sysconfdir=/etc --disable-gssapi --disable-static; make; }
+package() { cd "$pkgname-$pkgver"; make DESTDIR="$pkgdir" install; }

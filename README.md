@@ -34,6 +34,13 @@ Core / shell:
 - `prismlauncher-bin` — Prism Launcher for Minecraft (self-contained Qt6
   portable bundle; provides `prismlauncher`).
 
+X11 compatibility:
+
+- `xwayland` — X server for the Wayland session, enabling Steam and other
+  X11-only clients. Pulls in `libglvnd`, `libxfont2`, `libfontenc`,
+  `libxcvt`, `libxshmfence`, `libtirpc`, `nettle`, `libxkbfile`, `xkbcomp`,
+  `xorgproto` and `xorg-util-macros`.
+
 Gaming:
 
 - `lib32-steam` — 32-bit runtime stack for Steam (glibc, X11, Mesa/Vulkan,

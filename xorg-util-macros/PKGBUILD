@@ -1,0 +1,13 @@
+pkgname=xorg-util-macros
+pkgver=1.20.2
+pkgrel=1
+pkgdesc="X.Org autotools macros"
+arch=('x86_64')
+url="https://xorg.freedesktop.org"
+license=('MIT')
+depends=()
+options=('!strip')
+source=("https://xorg.freedesktop.org/archive/individual/util/util-macros-$pkgver.tar.xz")
+sha256sums=('9ac269eba24f672d7d7b3574e4be5f333d13f04a7712303b1821b2a51ac82e8e')
+build() { cd "util-macros-$pkgver"; ./configure --prefix=/usr; make; }
+package() { cd "util-macros-$pkgver"; make DESTDIR="$pkgdir" install; }

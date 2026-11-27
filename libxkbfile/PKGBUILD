@@ -1,0 +1,14 @@
+pkgname=libxkbfile
+pkgver=1.2.0
+pkgrel=1
+pkgdesc="X11 keyboard file manipulation library"
+arch=('x86_64')
+url="https://xorg.freedesktop.org"
+license=('custom')
+depends=('libx11' 'xorgproto')
+makedepends=('xorg-util-macros')
+options=('!strip')
+source=("https://xorg.freedesktop.org/archive/individual/lib/libxkbfile-$pkgver.tar.xz")
+sha256sums=('7f71884e5faf56fb0e823f3848599cf9b5a9afce51c90982baeb64f635233ebf')
+build() { cd "$pkgname-$pkgver"; meson setup build --prefix=/usr --libdir=/usr/lib; meson compile -C build; }
+package() { cd "$pkgname-$pkgver"; DESTDIR="$pkgdir" meson install -C build; }
