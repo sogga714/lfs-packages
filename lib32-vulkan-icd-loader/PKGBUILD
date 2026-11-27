@@ -5,14 +5,14 @@ pkgdesc="Vulkan Installable Client Driver (ICD) Loader (32-bit)"
 arch=('x86_64')
 url="https://www.vulkan.org/"
 license=('Apache-2.0')
-depends=('lib32-glibc')
+depends=('lib32-steam')
 provides=('lib32-libvulkan.so')
 options=('!strip' '!debug')
-source=("lib32-vulkan-icd-loader-$pkgver-1-x86_64.pkg.tar.zst::https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-vulkan-icd-loader-$pkgver-1-x86_64.pkg.tar.zst")
+source=("arch-lib32-vulkan-icd-loader-$pkgver-1-x86_64.pkg.tar.zst::https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-vulkan-icd-loader-$pkgver-1-x86_64.pkg.tar.zst")
 sha256sums=('5f614547d9052ad414f0d3d352bcba6f55222d73207264ac348f9fb42fb5e4bf')
-noextract=("${source[@]##*/}")
+noextract=("${source[@]%%::*}")
 
 package() {
-  tar --zstd -xf "$srcdir/${source[0]##*/}" -C "$pkgdir" \
+  tar --zstd -xf "$srcdir/${source[0]%%::*}" -C "$pkgdir" \
     --exclude='.PKGINFO' --exclude='.BUILDINFO' --exclude='.MTREE'
 }

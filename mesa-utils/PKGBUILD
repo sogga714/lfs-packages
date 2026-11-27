@@ -13,9 +13,9 @@ options=('!strip' '!debug')
 provides=('eglinfo' 'glxinfo' 'glxgears' 'vkgears')
 source=("mesa-utils-$pkgver-7-x86_64.pkg.tar.zst::https://geo.mirror.pkgbuild.com/extra/os/x86_64/mesa-utils-$pkgver-7-x86_64.pkg.tar.zst")
 sha256sums=('2433deec3f9b3c166c1976ea0cecf1de9466a5b55525df9b6a0cf273b4747fc1')
-noextract=("${source[@]##*/}")
+noextract=("${source[@]%%::*}")
 
 package() {
-  tar --zstd -xf "$srcdir/${source[0]##*/}" -C "$pkgdir" \
+  tar --zstd -xf "$srcdir/${source[0]%%::*}" -C "$pkgdir" \
     --exclude='.PKGINFO' --exclude='.BUILDINFO' --exclude='.MTREE'
 }

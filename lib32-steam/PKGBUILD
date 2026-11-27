@@ -1,6 +1,6 @@
 pkgname=lib32-steam
 pkgver=2026.11.27
-pkgrel=1
+pkgrel=3
 pkgdesc="32-bit runtime libraries required by Steam (repacked from Arch multilib packages)"
 arch=('x86_64')
 url="https://github.com/sogga714/lfs-packages"
@@ -78,7 +78,6 @@ source=(
   "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-sqlite-3.54.0-1-x86_64.pkg.tar.zst"
   "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-systemd-262.2-1-x86_64.pkg.tar.zst"
   "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-util-linux-2.42.4-1-x86_64.pkg.tar.zst"
-  "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-vulkan-icd-loader-1.4.363.0-1-x86_64.pkg.tar.zst"
   "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-wayland-1.26.0-1-x86_64.pkg.tar.zst"
   "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-xz-5.8.4-1-x86_64.pkg.tar.zst"
   "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/lib32-zlib-1.4-1-x86_64.pkg.tar.zst"
@@ -153,7 +152,6 @@ sha256sums=(
   'e4d21555f2c7807525d52ba1b1eddf95f6cff7966af7a2e18fd053f84b786e18'
   'f3631dfcc2981f611dc9dc2b96228195fb33f9a5c2e6af6348896617c3ea86c7'
   '549da0babbcc12ac5a2901a1f1871f61ebea304b5407b3a2230266beb69240f0'
-  '5f614547d9052ad414f0d3d352bcba6f55222d73207264ac348f9fb42fb5e4bf'
   'edffef2d66b7365425e055b72af4e73857e1e67ccbd718166f72127ab80c9393'
   'c29aea78d888f816f45c0876ae41ee29afb07f56f20e383fd66782849791760a'
   '7373327b9d657830e59aed4789af578207eb32e86a2582d07244682c1c86832a'
@@ -162,6 +160,7 @@ sha256sums=(
 noextract=("${source[@]##*/}")
 
 build() {
+  rm -rf stage
   mkdir -p stage
   for f in "${source[@]}"; do
     tar --zstd -xf "$srcdir/${f##*/}" -C stage
