@@ -1,0 +1,26 @@
+pkgname=moviebox-tui-bin
+pkgver=0.1.30
+pkgrel=1
+pkgdesc="Terminal interface to find, download, and stream movies, TV shows, and live TV (prebuilt static binary)"
+arch=('x86_64')
+url="https://github.com/mesamirh/MovieBox-Tui"
+license=('MIT' 'Apache-2.0')
+depends=('glibc')
+optdepends=(
+  'mpv: stream playback'
+  'vlc: stream playback'
+  'yt-dlp: DASH downloads'
+  'ffmpeg: DASH downloads'
+)
+provides=('moviebox-tui')
+conflicts=('moviebox-tui')
+options=('!strip' '!debug')
+source=("MovieBox_Linux_x64-$pkgver.tar.gz::https://github.com/mesamirh/MovieBox-Tui/releases/download/v$pkgver/MovieBox_Linux_x64.tar.gz")
+sha256sums=('7aa63669d7c68fbb1b001649edb674d6f543dc1152b57a16afb158ae2f4c6fdf')
+
+package() {
+  install -Dm755 moviebox-tui "$pkgdir/usr/bin/moviebox-tui"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/moviebox-tui-bin/README.md"
+  install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/moviebox-tui-bin/LICENSE-MIT"
+  install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/moviebox-tui-bin/LICENSE-APACHE"
+}
