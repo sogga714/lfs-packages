@@ -1,21 +1,21 @@
 pkgname=grim
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Screenshot utility for Wayland"
 arch=('x86_64')
-url="https://github.com/emersion/grim"
+url="https://gitlab.freedesktop.org/emersion/grim"
 license=('MIT')
 depends=('cairo' 'wayland')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/emersion/grim/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('b6786e889ed93568634189a59f6b6429c041bf74883c10e8b6e2ed6772ae7ffb')
+source=("$pkgname-$pkgver.tar.gz::https://gitlab.freedesktop.org/emersion/grim/-/archive/v$pkgver/grim-v$pkgver.tar.gz")
+sha256sums=('17771517611c5ce1c56e6c0ce4e860ec27052273ca51f010672dbfac7d540f1f')
 
 build() {
-  cd "$pkgname-$pkgver"
+  cd grim-v$pkgver-*
   meson setup build --prefix=/usr --buildtype=release -Djpeg=disabled
   meson compile -C build
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  cd grim-v$pkgver-*
   DESTDIR="$pkgdir" meson install -C build
 }
