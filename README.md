@@ -76,8 +76,9 @@ Gaming:
 - `glslang`, `libdecor`, `libxres`, `libxmu`, `libice`, `libsm`, `libxt`,
   `luajit`, `libxkbcommon-x11`, `xcb-util-wm` — supporting libraries for the
   gaming stack.
-- `lib32-steam` — 32-bit runtime stack for Steam (glibc, X11, Mesa/Vulkan,
-  audio, NSS; repacked from Arch multilib binaries).
+- `lib32-steam` — 32-bit runtime stack for Steam (glibc, X11, Mesa,
+  audio, NSS; repacked from Arch multilib binaries). The 32-bit Vulkan loader
+  is provided by `lib32-vulkan-icd-loader`.
 - `lib32-nvidia-utils` — 32-bit NVIDIA userspace libraries matching the
   installed 615.78.08 driver.
 - `steam` — Valve's Steam client. Requires an X11 display or Xwayland; a
