@@ -26,6 +26,7 @@ Core / shell:
 - `lfs-base` — meta package providing untracked LFS base versions.
 - `htop` — process viewer.
 - `fastfetch` — system information tool.
+- `fetch` — animated 3D terminal fetch; uses fastfetch logos.
 - `pacman-contrib` — `paccache`, `checkupdates`, `pactree`.
 - `wl-clipboard`, `cliphist-bin`, `grim`, `slurp`, `fnott`, `playerctl`,
   `wlr-randr`, `yambar` — Wayland desktop utilities.

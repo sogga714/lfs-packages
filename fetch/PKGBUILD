@@ -1,0 +1,21 @@
+pkgname=fetch
+pkgver=2.3.0
+pkgrel=1
+pkgdesc="Animated 3D fetch tool for the terminal"
+arch=('x86_64')
+url="https://github.com/areofyl/fetch"
+license=('ISC')
+depends=('glibc')
+optdepends=('fastfetch: distro logo detection')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/areofyl/fetch/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('31c92184cc3695c5fd0291961b9994ff5c5a953e1a787f208e6d15c8ceb0cbfb')
+
+build() {
+  cd "$pkgname-$pkgver"
+  make
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make install DESTDIR="$pkgdir" PREFIX=/usr
+}
