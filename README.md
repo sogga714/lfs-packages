@@ -28,6 +28,7 @@ Core / shell:
 - `btop` — resource monitor with GPU support.
 - `fastfetch` — system information tool.
 - `fetch` — animated 3D terminal fetch; uses fastfetch logos.
+- `cmatrix` — curses-based scrolling "Matrix"-like screen.
 - `pacman-contrib` — `paccache`, `checkupdates`, `pactree`.
 - `wl-clipboard`, `cliphist-bin`, `grim`, `slurp`, `fnott`, `playerctl`,
   `wlr-randr`, `yambar` — Wayland desktop utilities.
