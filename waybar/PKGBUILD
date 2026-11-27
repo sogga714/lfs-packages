@@ -1,6 +1,6 @@
 pkgname=waybar
 pkgver=0.16.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Highly customizable Wayland bar for wlroots compositors"
 arch=('x86_64')
 url="https://github.com/Alexays/Waybar"

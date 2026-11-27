@@ -1,6 +1,6 @@
 pkgname=fetch
 pkgver=2.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Animated 3D fetch tool for the terminal"
 arch=('x86_64')
 url="https://github.com/areofyl/fetch"
