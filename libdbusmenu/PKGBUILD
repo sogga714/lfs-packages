@@ -1,0 +1,57 @@
+pkgname=libdbusmenu
+pkgver=18.10.20180917
+pkgrel=1
+pkgdesc="Library for passing menus over DBus (glib and GTK+3 libraries)"
+arch=('x86_64')
+url="https://launchpad.net/libdbusmenu"
+license=('LGPL-2.1-only OR LGPL-3.0-only')
+depends=('glib2' 'glibc' 'gtk3' 'gdk-pixbuf2' 'pango')
+makedepends=('autoconf' 'automake' 'libtool' 'pkgconf')
+provides=('libdbusmenu-glib' 'libdbusmenu-gtk3')
+conflicts=('libdbusmenu-glib' 'libdbusmenu-gtk3')
+options=('!strip')
+source=("https://deb.debian.org/debian/pool/main/libd/libdbusmenu/libdbusmenu_18.10.20180917~bzr492+repack1.orig.tar.xz")
+sha256sums=('41298b926573419f21864205317461750b833c596af6ab0bd206e13336f8cee3')
+
+prepare() {
+  cd "${pkgname}-18.10.20180917~bzr492"
+  # Drop intltool/gtk-doc/gettext and documentation requirements: they are
+  # only needed for translations and API docs, not for the libraries.
+  sed -i \
+    -e '/IT_PROG_INTLTOOL/d' \
+    -e '/AM_GLIB_GNU_GETTEXT/d' \
+    -e '/GTK_DOC_CHECK/d' \
+    -e '/po\/Makefile.in/d' \
+    -e '/docs\//d' \
+    -e '/tests\//d' \
+    configure.ac
+  sed -i -e '/^\tdocs \\$/d' -e '/^\tpo$/d' -e 's/^\(\t\$(TESTS_SUBDIR)\) \\$/\1/' Makefile.am
+  rm -rf docs
+  : > tests/Makefile.am
+  chmod +x libdbusmenu-glib/*.xslt
+  autoreconf -fi
+  cat > "$srcdir/xsltproc-shim" <<'EOF'
+#!/bin/sh
+# Minimal replacement for the identity XSLT used by libdbusmenu.
+perl -0777 -pe 's{<dox:d>.*?</dox:d>}{}gs' "$2"
+EOF
+  chmod +x "$srcdir/xsltproc-shim"
+}
+
+build() {
+  cd "${pkgname}-18.10.20180917~bzr492"
+  export HAVE_VALGRIND_TRUE='#'
+  export HAVE_VALGRIND_FALSE=''
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var \
+    XSLT_PROC="$srcdir/xsltproc-shim" \
+    --disable-dumper --disable-static --disable-tests --with-gtk=3 --disable-nls \
+    --disable-vala --disable-introspection
+  sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
+  make
+}
+
+package() {
+  cd "${pkgname}-18.10.20180917~bzr492"
+  make -j1 -C libdbusmenu-glib DESTDIR="$pkgdir" install
+  make -j1 -C libdbusmenu-gtk DESTDIR="$pkgdir" install
+}

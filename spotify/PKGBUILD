@@ -1,0 +1,70 @@
+pkgname=spotify
+pkgver=1.3.8.620.g39b276d5d7ac
+pkgrel=1
+pkgdesc="A proprietary music streaming service"
+arch=('x86_64')
+url="https://www.spotify.com"
+license=('custom')
+depends=('glibc' 'gcc-libs' 'gtk3' 'alsa-lib' 'libxss' 'nss' 'libcups'
+         'at-spi2-core' 'libayatana-appindicator' 'libayatana-indicator'
+         'ayatana-ido' 'libdbusmenu' 'libxtst' 'libxshmfence' 'libgbm'
+         'zlib' 'dbus')
+optdepends=('ffmpeg4.4: playback of local files'
+            'zenity: importing local files'
+            'libnotify: desktop notifications'
+            'xdg-utils: opening external links')
+options=('!strip')
+source=("spotify-client_${pkgver}_amd64.deb::https://repository.spotify.com/pool/non-free/s/spotify-client/spotify-client_${pkgver}_amd64.deb")
+sha256sums=('35a0c40059c379ca6af97505918c27dffab467392da65b5e2b51273486589a77')
+
+package() {
+  cd "$srcdir"
+  ar x "spotify-client_${pkgver}_amd64.deb" data.tar.*
+  tar -xf data.tar.* --no-same-owner -C "$pkgdir"
+
+  sed -i 's/^Exec=.*/Exec=spotify --uri=%u/' "$pkgdir/usr/share/spotify/spotify.desktop"
+  install -Dm644 "$pkgdir/usr/share/spotify/spotify.desktop" \
+    "$pkgdir/usr/share/applications/spotify.desktop"
+  install -Dm644 "$pkgdir/usr/share/spotify/icons/spotify-linux-512.png" \
+    "$pkgdir/usr/share/pixmaps/spotify-client.png"
+
+  for size in 22 24 32 48 64 128 256 512; do
+    install -Dm644 "$pkgdir/usr/share/spotify/icons/spotify-linux-${size}.png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/spotify.png"
+  done
+
+  install -d "$pkgdir/opt"
+  mv "$pkgdir/usr/share/spotify" "$pkgdir/opt/spotify"
+
+  install -d "$pkgdir/usr/bin"
+  rm -f "$pkgdir/usr/bin/spotify"
+  cat > "$pkgdir/usr/bin/spotify" <<'EOF'
+#!/bin/bash
+
+XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
+
+if [[ -f "${XDG_CONFIG_HOME}/spotify-flags.conf" ]]; then
+    mapfile -t SPOTIFY_USER_FLAGS < <(grep -v '^#' "${XDG_CONFIG_HOME}/spotify-flags.conf")
+fi
+
+exec /opt/spotify/spotify "${SPOTIFY_USER_FLAGS[@]}" "$@"
+EOF
+  chmod 755 "$pkgdir/usr/bin/spotify"
+
+  install -d "$pkgdir/usr/share/kservices5"
+  cat > "$pkgdir/usr/share/kservices5/spotify.protocol" <<'EOF'
+[Protocol]
+exec=/usr/bin/spotify -uri "%u"
+protocol=spotify
+input=none
+output=none
+helper=true
+listing=false
+reading=false
+writing=false
+makedir=false
+deleting=false
+EOF
+
+  chmod -R go-w "$pkgdir"
+}

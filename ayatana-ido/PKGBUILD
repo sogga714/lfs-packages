@@ -1,0 +1,26 @@
+pkgname=ayatana-ido
+pkgver=0.10.4
+pkgrel=1
+pkgdesc="Ayatana Indicator Display Objects"
+arch=('x86_64')
+url="https://github.com/AyatanaIndicators/ayatana-ido"
+license=('GPL-3.0-only')
+depends=('cairo' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3')
+makedepends=('cmake' 'ninja')
+provides=('libayatana-ido3')
+options=('!strip')
+source=("https://github.com/AyatanaIndicators/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('bd59abd5f1314e411d0d55ce3643e91cef633271f58126be529de5fb71c5ab38')
+
+build() {
+  cmake -B build -S "${pkgname}-${pkgver}" \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DENABLE_TESTS=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

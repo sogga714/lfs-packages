@@ -1,0 +1,22 @@
+pkgname=gyp
+pkgver=0.22.4
+pkgrel=1
+pkgdesc="Generate Your Projects meta-build system (gyp-next)"
+arch=('any')
+url="https://github.com/nodejs/gyp-next"
+license=('BSD-3-Clause')
+depends=('python' 'python-packaging')
+options=('!strip')
+source=("gyp_next-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/36/d0/35c88466c02fb9c77cd1d2f2d989be340c2d0dc33c514a6dbffbfe9ac087/gyp_next-${pkgver}.tar.gz")
+sha256sums=('bd52d1824f83f26683c6d2f26f188c57bf4460b1524c4e9ae9c9483c6c3699f9')
+
+build() {
+  cd "gyp_next-${pkgver}"
+  python3 -m pip wheel --no-deps --no-build-isolation -w dist .
+}
+
+package() {
+  cd "gyp_next-${pkgver}"
+  python3 -m pip install --no-deps --no-build-isolation --root="$pkgdir" --prefix=/usr dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -21,6 +21,14 @@ contains PKGBUILDs and helper files.
 
 ## Packages
 
+Applications:
+
+- `spotify` — proprietary music streaming client. Built from Spotify's
+  official Debian package; pulls in `nss`, `libcups`, `libdbusmenu`,
+  `ayatana-ido`, `libayatana-indicator` and `libayatana-appindicator`.
+  On pure Wayland sessions it needs `--enable-features=UseOzonePlatform
+  --ozone-platform=wayland` (add them to `~/.config/spotify-flags.conf`).
+
 Core / shell:
 
 - `lfs-base` — meta package providing untracked LFS base versions.

@@ -1,0 +1,53 @@
+pkgname=nss
+pkgver=3.134
+pkgrel=1
+pkgdesc="Network Security Services"
+arch=('x86_64')
+url="https://firefox-source-docs.mozilla.org/security/nss/index.html"
+license=('MPL-2.0')
+depends=('glibc' 'libgcc' 'libstdc++' 'nspr' 'sqlite')
+makedepends=('gyp' 'perl')
+options=('!strip')
+source=("https://ftp.mozilla.org/pub/security/nss/releases/NSS_${pkgver//./_}_RTM/src/nss-${pkgver}.tar.gz")
+sha256sums=('bb3b300b457f44da9a9486917c3b33bbc5935ae3cdf60aa759a6880889439c50')
+
+prepare() {
+  cd "nss-${pkgver}/nss"
+  # GCC 16 emits a false-positive stringop-overflow warning here; do not
+  # turn warnings into errors on this LFS toolchain.
+  sed -i "s/^    print('-Werror')/    pass/" coreconf/werror.py
+}
+
+build() {
+  cd "nss-${pkgver}/nss"
+  export NSS_ENABLE_WERROR=0
+  ./build.sh --disable-tests --enable-libpkix --opt --system-nspr --system-sqlite
+
+  local nsprver
+  nsprver="$(pkg-config --modversion nspr)"
+  sed pkg/pkg-config/nss.pc.in \
+    -e "s,%prefix%,/usr,g" \
+    -e "s,%exec_prefix%,\${prefix},g" \
+    -e "s,%libdir%,/usr/lib,g" \
+    -e "s,%includedir%,/usr/include/nss,g" \
+    -e "s,%NSPR_VERSION%,$nsprver,g" \
+    -e "s,%NSS_VERSION%,$pkgver,g" > nss.pc
+}
+
+package() {
+  cd "nss-${pkgver}/nss"
+  install -Dm644 nss.pc "$pkgdir/usr/lib/pkgconfig/nss.pc"
+  ln -s nss.pc "$pkgdir/usr/lib/pkgconfig/mozilla-nss.pc"
+
+  install -d "$pkgdir/usr/lib"
+  install -m755 ../dist/Release/lib/*.so "$pkgdir/usr/lib/"
+
+  install -d "$pkgdir/usr/include/nss"
+  install -m644 ../dist/public/nss/*.h "$pkgdir/usr/include/nss/"
+
+  install -d "$pkgdir/usr/bin"
+  install -m755 ../dist/Release/bin/* "$pkgdir/usr/bin/"
+
+  install -d "$pkgdir/usr/share/man/man1"
+  install -m644 doc/nroff/*.1 "$pkgdir/usr/share/man/man1/"
+}
