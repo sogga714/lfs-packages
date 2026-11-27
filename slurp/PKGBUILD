@@ -1,0 +1,21 @@
+pkgname=slurp
+pkgver=1.5.0
+pkgrel=1
+pkgdesc="Select a region in a Wayland compositor"
+arch=('x86_64')
+url="https://github.com/emersion/slurp"
+license=('MIT')
+depends=('cairo' 'wayland' 'libxkbcommon')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/emersion/slurp/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('eeb282b2adc8db5614b852596340b69da6f3954cf6cfbdc4392da509c934208a')
+
+build() {
+  cd "$pkgname-$pkgver"
+  meson setup build --prefix=/usr --buildtype=release
+  meson compile -C build
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+}

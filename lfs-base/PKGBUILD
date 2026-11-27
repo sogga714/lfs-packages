@@ -1,6 +1,6 @@
 pkgname=lfs-base
 pkgver=1
-pkgrel=1
+pkgrel=3
 pkgdesc="LFS base system meta package for pacman dependency resolution"
 arch=('x86_64')
 url="https://github.com/sogga714/lfs-packages"
@@ -19,9 +19,23 @@ provides=(
   'make=4.4.1'
   'pkgconf=3.0.5'
   'fakeroot=2.1.4'
+  'pacman=7.1.0'
+  'wayland=1.26.0'
+  'wayland-protocols=1.49'
+  'cairo=1.18.4'
+  'pango=1.58.2'
+  'pixman=0.46.4'
+  'libpng=1.6.58'
+  'fcft=3.3.3'
+  'tllist=1.1.0'
+  'libyaml=0.2.5'
+  'libxkbcommon=1.13.2'
+  'dbus=1.16.2'
+  'glib2=2.88.3'
+  'fontconfig=2.18.3'
 )
 options=('!strip')
 package() {
   install -d "$pkgdir/usr/share/lfs-base"
-  echo "$pkgver" > "$pkgdir/usr/share/lfs-base/VERSION"
+  echo "$pkgver-$pkgrel" > "$pkgdir/usr/share/lfs-base/VERSION"
 }

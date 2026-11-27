@@ -1,0 +1,16 @@
+pkgname=cliphist-bin
+pkgver=0.7.0
+pkgrel=1
+pkgdesc="Wayland clipboard manager (prebuilt static binary)"
+arch=('x86_64')
+url="https://github.com/sentriz/cliphist"
+license=('GPL-3.0-only')
+provides=('cliphist')
+conflicts=('cliphist')
+depends=('glibc' 'wl-clipboard')
+source=("cliphist-$pkgver-linux-amd64::https://github.com/sentriz/cliphist/releases/download/v$pkgver/v$pkgver-linux-amd64")
+sha256sums=('d21ca6846bd25f7bd2dabb157912e2e07226db76be32885bc53d7f27db98d08a')
+
+package() {
+  install -Dm755 "$srcdir/cliphist-$pkgver-linux-amd64" "$pkgdir/usr/bin/cliphist"
+}

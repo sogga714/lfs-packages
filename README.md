@@ -13,7 +13,7 @@ SigLevel = Never
 
 ```sh
 pacman -Sy
-pacman -S htop
+pacman -S wl-clipboard grim slurp fnott playerctl wlr-randr yambar
 ```
 
 The database and packages live in the `repo` GitHub Release. The git tree only
@@ -21,16 +21,26 @@ contains PKGBUILDs and helper files.
 
 ## Packages
 
-- `lfs-base` — meta package that provides the untracked LFS base versions
-  (glibc, gcc-libs, ncurses, bash, openssl, ...) so dependencies resolve.
+- `lfs-base` — meta package providing untracked LFS base versions so
+  dependencies resolve. Includes pacman, glibc, gcc-libs, ncurses, wayland,
+  cairo, pango, fcft, tllist, libyaml, dbus, glib2, fontconfig, and friends.
 - `htop` — interactive process viewer.
+- `wl-clipboard` — `wl-copy` / `wl-paste`.
+- `cliphist-bin` — clipboard history (prebuilt static binary).
+- `grim` — screenshots.
+- `slurp` — region selection.
+- `fnott` — lightweight notification daemon.
+- `playerctl` — MPRIS media control and `playerctld`.
+- `wlr-randr` — output configuration for wlroots compositors.
+- `yambar` — lightweight status bar.
+- `pacman-contrib` — `paccache`, `checkupdates`, `pactree`, and friends.
 
 ## Build
 
 Run as a non-root user; `makepkg` refuses root.
 
 ```sh
-cd htop
+cd <package>
 makepkg -f
 ```
 

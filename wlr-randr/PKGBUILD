@@ -1,0 +1,21 @@
+pkgname=wlr-randr
+pkgver=0.5.0
+pkgrel=1
+pkgdesc="Command-line utility to change output configuration on wlroots compositors"
+arch=('x86_64')
+url="https://gitlab.freedesktop.org/emersion/wlr-randr"
+license=('MIT')
+depends=('wayland' 'glibc')
+source=("$pkgname-$pkgver.tar.gz::https://gitlab.freedesktop.org/emersion/wlr-randr/-/archive/v$pkgver/wlr-randr-v$pkgver.tar.gz")
+sha256sums=('c566d94fddb84f801c733f1415a4ad5b75870305346363074cbdf468d4ac263a')
+
+build() {
+  cd "wlr-randr-v$pkgver"
+  meson setup build --prefix=/usr --buildtype=release
+  meson compile -C build
+}
+
+package() {
+  cd "wlr-randr-v$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+}

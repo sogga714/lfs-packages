@@ -1,0 +1,21 @@
+pkgname=fnott
+pkgver=1.8.0
+pkgrel=1
+pkgdesc="Keyboard driven and lightweight Wayland notification daemon"
+arch=('x86_64')
+url="https://codeberg.org/dnkl/fnott"
+license=('MIT')
+depends=('dbus' 'fcft' 'fontconfig' 'libpng' 'pixman' 'tllist' 'wayland')
+source=("$pkgname-$pkgver.tar.gz::https://codeberg.org/dnkl/fnott/archive/$pkgver.tar.gz")
+sha256sums=('896bf281431067adf539a8e563db7ef0409877f53131af4fd6656ceda11d24db')
+
+build() {
+  cd fnott
+  meson setup build --prefix=/usr --buildtype=release
+  meson compile -C build
+}
+
+package() {
+  cd fnott
+  DESTDIR="$pkgdir" meson install -C build
+}

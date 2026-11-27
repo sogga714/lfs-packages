@@ -1,0 +1,22 @@
+pkgname=pacman-contrib
+pkgver=1.13.1
+pkgrel=1
+pkgdesc="Contributed scripts and tools for pacman systems"
+arch=('x86_64')
+url="https://gitlab.archlinux.org/pacman/pacman-contrib"
+license=('GPL-2.0-or-later')
+depends=('pacman')
+source=("$pkgname-$pkgver.tar.gz::https://gitlab.archlinux.org/pacman/pacman-contrib/-/archive/v$pkgver/pacman-contrib-v$pkgver.tar.gz")
+sha256sums=('78cbad3dd6f816ad61422de15bde242ab65c6e02bc3504abb6464fe54afe62aa')
+
+build() {
+  cd "pacman-contrib-v$pkgver"
+  ./autogen.sh
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-doc --disable-git-version
+  make
+}
+
+package() {
+  cd "pacman-contrib-v$pkgver"
+  make DESTDIR="$pkgdir" install
+}
