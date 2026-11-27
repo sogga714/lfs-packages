@@ -1,6 +1,6 @@
 pkgname=fastfetch
 pkgver=2.71.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Feature-rich and performance oriented neofetch-like system information tool"
 arch=('x86_64')
 url="https://github.com/fastfetch-cli/fastfetch"
@@ -19,4 +19,5 @@ build() {
 
 package() {
   DESTDIR="$pkgdir" cmake --install build
+  ln -s fastfetch "$pkgdir/usr/bin/fetch"
 }
