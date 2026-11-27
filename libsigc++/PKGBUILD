@@ -1,0 +1,22 @@
+pkgname=libsigc++
+pkgver=2.12.1
+pkgrel=1
+pkgdesc="Callback Framework for C++"
+arch=('x86_64')
+url="https://libsigcplusplus.github.io/libsigcplusplus/"
+license=('LGPL-2.1-or-later')
+depends=('glibc' 'libstdc++' 'libgcc')
+source=("libsigc++-$pkgver.tar.xz::https://download.gnome.org/sources/libsigc++/2.12/libsigc++-$pkgver.tar.xz")
+sha256sums=('a9dbee323351d109b7aee074a9cb89ca3e7bcf8ad8edef1851f4cf359bd50843')
+
+build() {
+  cd "libsigc++-$pkgver"
+  meson setup build --prefix=/usr --buildtype=release \
+    -Dmaintainer-mode=false -Dbuild-documentation=false -Dvalidation=false
+  meson compile -C build
+}
+
+package() {
+  cd "libsigc++-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+}

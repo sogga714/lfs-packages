@@ -1,0 +1,34 @@
+pkgname=waybar
+pkgver=0.16.0
+pkgrel=1
+pkgdesc="Highly customizable Wayland bar for wlroots compositors"
+arch=('x86_64')
+url="https://github.com/Alexays/Waybar"
+license=('MIT')
+depends=(
+  'atkmm' 'cairomm' 'fmt' 'glib2' 'glibc' 'glibmm' 'gtk-layer-shell'
+  'gtk3' 'gtkmm3' 'jsoncpp' 'libgcc' 'libstdc++' 'libpulse'
+  'libsigc++' 'libpipewire' 'playerctl' 'spdlog' 'wayland'
+  'libinput' 'libudev' 'libxkbcommon'
+)
+source=("$pkgname-$pkgver.tar.gz::https://github.com/Alexays/Waybar/archive/$pkgver.tar.gz")
+sha256sums=('ce74962053002c35e80f569298baebd6887088c80454d0ce9a2c9ca5e21e97c7')
+
+build() {
+  cd "Waybar-$pkgver"
+  meson setup build --prefix=/usr --buildtype=release \
+    -Dmango=true -Dniri=false -Dumbriel=false \
+    -Dlibnl=disabled -Ddbusmenu-gtk=disabled -Dupower_glib=disabled \
+    -Dmpd=disabled -Dgps=disabled -Dwwan=disabled -Djack=disabled \
+    -Dsndio=disabled -Dwireplumber=disabled -Dcava=disabled \
+    -Dlibevdev=disabled -Dlogind=disabled -Dsystemd=disabled \
+    -Dtests=disabled -Dman-pages=enabled -Dexperimental=false \
+    -Dpulseaudio=enabled -Dpipewire=enabled -Dmpris=enabled \
+    -Dlibinput=enabled -Dlibudev=enabled
+  meson compile -C build
+}
+
+package() {
+  cd "Waybar-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+}

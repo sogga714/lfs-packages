@@ -1,0 +1,22 @@
+pkgname=glibmm
+pkgver=2.66.9
+pkgrel=1
+pkgdesc="C++ bindings for GLib"
+arch=('x86_64')
+url="https://www.gtkmm.org/"
+license=('LGPL-2.1-or-later')
+depends=('glib2' 'glibc' 'libsigc++' 'libstdc++' 'libgcc' 'perl')
+source=("glibmm-$pkgver.tar.xz::https://download.gnome.org/sources/glibmm/2.66/glibmm-$pkgver.tar.xz")
+sha256sums=('5a026e5602085307c7dcb72b71b07261c40f80914277bef5f8d7f2ecab739bec')
+
+build() {
+  cd "glibmm-$pkgver"
+  meson setup build --prefix=/usr --buildtype=release \
+    -Dmaintainer-mode=false -Dbuild-documentation=false -Dbuild-examples=false
+  meson compile -C build
+}
+
+package() {
+  cd "glibmm-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+}

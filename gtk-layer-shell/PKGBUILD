@@ -1,0 +1,22 @@
+pkgname=gtk-layer-shell
+pkgver=0.10.1
+pkgrel=1
+pkgdesc="Library to create Wayland desktop components using the Layer Shell protocol"
+arch=('x86_64')
+url="https://github.com/wmww/gtk-layer-shell"
+license=('LGPL-3.0-or-later')
+depends=('gtk3' 'wayland')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/wmww/gtk-layer-shell/archive/v$pkgver.tar.gz")
+sha256sums=('88c3a3e0a5300532f3d368d5df64838a87f1fb85273f22d41df0a6b8d0ec59c6')
+
+build() {
+  cd "$pkgname-$pkgver"
+  meson setup build --prefix=/usr --buildtype=release \
+    -Dtests=false -Ddocs=false -Dintrospection=false -Dvapi=false -Dexamples=false
+  meson compile -C build
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+}

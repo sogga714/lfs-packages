@@ -1,0 +1,22 @@
+pkgname=gtkmm3
+pkgver=3.24.11
+pkgrel=1
+pkgdesc="C++ bindings for GTK+ 3"
+arch=('x86_64')
+url="https://www.gtkmm.org/"
+license=('LGPL-2.1-or-later')
+depends=('atkmm' 'cairomm' 'gdk-pixbuf2' 'glib2' 'glibc' 'glibmm' 'gtk3' 'libsigc++' 'libstdc++' 'libgcc' 'pangomm')
+source=("gtkmm-$pkgver.tar.xz::https://download.gnome.org/sources/gtkmm/3.24/gtkmm-$pkgver.tar.xz")
+sha256sums=('19e383c82d5dd89db275e00b82864e90414d4c3fb3d100b2f996bcc2338a4cc7')
+
+build() {
+  cd "gtkmm-$pkgver"
+  meson setup build --prefix=/usr --buildtype=release \
+    -Dmaintainer-mode=false -Dbuild-documentation=false -Dbuild-demos=false -Dbuild-tests=false
+  meson compile -C build
+}
+
+package() {
+  cd "gtkmm-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+}

@@ -1,0 +1,22 @@
+pkgname=pangomm
+pkgver=2.46.5
+pkgrel=1
+pkgdesc="C++ bindings for Pango"
+arch=('x86_64')
+url="https://www.gtkmm.org/"
+license=('LGPL-2.1-or-later')
+depends=('cairomm' 'glib2' 'glibc' 'glibmm' 'libsigc++' 'libstdc++' 'libgcc' 'pango')
+source=("pangomm-$pkgver.tar.xz::https://download.gnome.org/sources/pangomm/2.46/pangomm-$pkgver.tar.xz")
+sha256sums=('38ca0b050b065de4e3da0c182df657437757063bbf0c4b6c9567ddba019b1d68')
+
+build() {
+  cd "pangomm-$pkgver"
+  meson setup build --prefix=/usr --buildtype=release \
+    -Dmaintainer-mode=false -Dbuild-documentation=false
+  meson compile -C build
+}
+
+package() {
+  cd "pangomm-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+}

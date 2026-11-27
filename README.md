@@ -13,7 +13,7 @@ SigLevel = Never
 
 ```sh
 pacman -Sy
-pacman -S wl-clipboard grim slurp fnott playerctl wlr-randr yambar
+pacman -S waybar fastfetch
 ```
 
 The database and packages live in the `repo` GitHub Release. The git tree only
@@ -21,19 +21,21 @@ contains PKGBUILDs and helper files.
 
 ## Packages
 
-- `lfs-base` — meta package providing untracked LFS base versions so
-  dependencies resolve. Includes pacman, glibc, gcc-libs, ncurses, wayland,
-  cairo, pango, fcft, tllist, libyaml, dbus, glib2, fontconfig, and friends.
-- `htop` — interactive process viewer.
-- `wl-clipboard` — `wl-copy` / `wl-paste`.
-- `cliphist-bin` — clipboard history (prebuilt static binary).
-- `grim` — screenshots.
-- `slurp` — region selection.
-- `fnott` — lightweight notification daemon.
-- `playerctl` — MPRIS media control and `playerctld`.
-- `wlr-randr` — output configuration for wlroots compositors.
-- `yambar` — lightweight status bar.
-- `pacman-contrib` — `paccache`, `checkupdates`, `pactree`, and friends.
+Core / shell:
+
+- `lfs-base` — meta package providing untracked LFS base versions.
+- `htop` — process viewer.
+- `fastfetch` — system information tool.
+- `pacman-contrib` — `paccache`, `checkupdates`, `pactree`.
+- `wl-clipboard`, `cliphist-bin`, `grim`, `slurp`, `fnott`, `playerctl`,
+  `wlr-randr`, `yambar` — Wayland desktop utilities.
+
+Waybar and its build chain:
+
+- `libsigc++`, `glibmm`, `atkmm`, `cairomm`, `pangomm`, `gtkmm3`
+- `gtk-layer-shell`, `jsoncpp`, `fmt`, `spdlog`
+- `waybar` — built with Mango workspace support, pulseaudio, PipeWire, MPRIS,
+  libinput, and libudev. Tray and libnl/network modules are disabled for now.
 
 ## Build
 

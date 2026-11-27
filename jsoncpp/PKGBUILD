@@ -1,0 +1,21 @@
+pkgname=jsoncpp
+pkgver=1.9.8
+pkgrel=1
+pkgdesc="C++ library for interacting with JSON"
+arch=('x86_64')
+url="https://github.com/open-source-parsers/jsoncpp"
+license=('MIT')
+depends=('glibc' 'libstdc++' 'libgcc')
+source=("jsoncpp-$pkgver.tar.gz::https://github.com/open-source-parsers/jsoncpp/archive/$pkgver/jsoncpp-$pkgver.tar.gz")
+sha256sums=('51828cf3574281d2b79ec2a1c56a9e4c20cc1103711321ea96384cffb8d2d904')
+
+build() {
+  cd "jsoncpp-$pkgver"
+  meson setup build --prefix=/usr --buildtype=release -Dtests=false -Ddefault_library=shared
+  meson compile -C build
+}
+
+package() {
+  cd "jsoncpp-$pkgver"
+  DESTDIR="$pkgdir" meson install -C build
+}

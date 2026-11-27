@@ -1,0 +1,22 @@
+pkgname=spdlog
+pkgver=1.17.0
+pkgrel=1
+pkgdesc="Very fast C++ logging library"
+arch=('x86_64')
+url="https://github.com/gabime/spdlog"
+license=('MIT')
+depends=('fmt' 'glibc' 'libstdc++' 'libgcc')
+source=("spdlog-$pkgver.tar.gz::https://github.com/gabime/spdlog/archive/v$pkgver/spdlog-$pkgver.tar.gz")
+sha256sums=('d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744')
+
+build() {
+  cmake -S "spdlog-$pkgver" -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
+    -DSPDLOG_FMT_EXTERNAL=ON -DSPDLOG_BUILD_SHARED=ON \
+    -DSPDLOG_BUILD_TESTS=OFF -DSPDLOG_BUILD_EXAMPLE=OFF -DSPDLOG_BUILD_BENCH=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}
