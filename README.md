@@ -38,6 +38,7 @@ Core / shell:
 - `fetch` — animated 3D terminal fetch; uses fastfetch logos.
 - `cmatrix` — curses-based scrolling "Matrix"-like screen.
 - `pacman-contrib` — `paccache`, `checkupdates`, `pactree`.
+- `dmidecode` — SMBIOS/DMI table decoder (`dmidecode`, `biosdecode`, `vpddecode`).
 - `wl-clipboard`, `cliphist-bin`, `grim`, `slurp`, `fnott`, `mako`, `playerctl`,
   `wlr-randr`, `yambar` — Wayland desktop utilities.
 - `libnotify` — desktop notification library and `notify-send` tool.

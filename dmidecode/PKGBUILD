@@ -1,0 +1,22 @@
+# Maintainer: Daniel <daniel@localhost>
+pkgname=dmidecode
+pkgver=3.7
+pkgrel=1
+pkgdesc="Desktop Management Interface table related utilities"
+arch=('x86_64')
+url="https://www.nongnu.org/dmidecode"
+license=('GPL-2.0-or-later')
+depends=('glibc')
+source=("https://download.savannah.gnu.org/releases/${pkgname}/${pkgname}-${pkgver}.tar.xz")
+sha256sums=('2c3aed12c85a1e6a9410d406d5e417c455466dc1bc7c89278bb32cf7cad91e8a')
+
+build() {
+  cd "${pkgname}-${pkgver}"
+  sed -i "s:sbin:bin:g" Makefile
+  make prefix=/usr CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS}"
+}
+
+package() {
+  cd "${pkgname}-${pkgver}"
+  make prefix=/usr DESTDIR="${pkgdir}" install
+}
