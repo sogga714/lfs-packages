@@ -1,0 +1,21 @@
+pkgname=btop
+pkgver=1.4.8
+pkgrel=1
+pkgdesc="A monitor of resources"
+arch=('x86_64')
+url="https://github.com/aristocratos/btop"
+license=('Apache-2.0')
+depends=('glibc' 'gcc-libs')
+makedepends=('gcc' 'make')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/aristocratos/btop/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('67e07c21b770a6d884c5e50ba1d2cfc90732ea57459367d8732ec7ecbeb3be5f')
+
+build() {
+  cd "$pkgname-$pkgver"
+  make PREFIX=/usr
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make PREFIX=/usr DESTDIR="$pkgdir" install
+}

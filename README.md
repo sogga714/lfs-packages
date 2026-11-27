@@ -25,6 +25,7 @@ Core / shell:
 
 - `lfs-base` — meta package providing untracked LFS base versions.
 - `htop` — process viewer.
+- `btop` — resource monitor with GPU support.
 - `fastfetch` — system information tool.
 - `fetch` — animated 3D terminal fetch; uses fastfetch logos.
 - `pacman-contrib` — `paccache`, `checkupdates`, `pactree`.
