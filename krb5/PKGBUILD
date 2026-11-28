@@ -1,0 +1,49 @@
+pkgname=krb5
+pkgver=1.22.3
+pkgrel=1
+pkgdesc="The Kerberos network authentication system"
+arch=('x86_64')
+url="https://kerberos.org/"
+license=('custom')
+depends=('glibc' 'e2fsprogs')
+makedepends=('perl')
+provides=(
+  'libgssapi_krb5.so'
+  'libgssrpc.so'
+  'libk5crypto.so'
+  'libkadm5clnt_mit.so'
+  'libkadm5srv_mit.so'
+  'libkdb5.so'
+  'libkrad.so'
+  'libkrb5.so'
+  'libkrb5support.so'
+)
+backup=('etc/krb5.conf')
+source=("https://kerberos.org/dist/krb5/1.22/${pkgname}-${pkgver}.tar.gz")
+sha256sums=('fe90af8441ad9fa9b064b8e53077cefb782a96f8a68276b031dc54af1789ff0b')
+
+build() {
+  cd "${srcdir}/${pkgname}-${pkgver}/src"
+  ./configure --prefix=/usr \
+              --sbindir=/usr/bin \
+              --sysconfdir=/etc \
+              --localstatedir=/var/lib \
+              --enable-shared \
+              --with-system-et \
+              --with-system-ss \
+              --disable-rpath \
+              --without-tcl \
+              --without-ldap \
+              --with-tls-impl=no
+  make
+}
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}/src"
+  make DESTDIR="${pkgdir}" EXAMPLEDIR=/usr/share/doc/${pkgname}/examples install
+
+  install -Dpm 644 config-files/krb5.conf -t "${pkgdir}/etc"
+  install -Dm 644 util/ac_check_krb5.m4 -t "${pkgdir}/usr/share/aclocal"
+  install -Dm 644 "${srcdir}/${pkgname}-${pkgver}/NOTICE" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

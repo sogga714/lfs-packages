@@ -1,6 +1,6 @@
 pkgname=lfs-base
 pkgver=1
-pkgrel=14
+pkgrel=17
 pkgdesc="LFS base system meta package for pacman dependency resolution"
 arch=('x86_64')
 url="https://github.com/sogga714/lfs-packages"
@@ -87,6 +87,16 @@ provides=(
   'libseat=0.9.3'
   'lib32-glibc=2.44'
   'libinih=62'
+  'e2fsprogs=1.47.4'
+  'expat=2.8.3'
+  'libxinerama=1.1.6'
+  'libxdmcp=1.1.5'
+  'util-linux=2.42.2'
+  'bzip2=1.0.8'
+  'libffi=3.8.0'
+  'libfribidi=1.0.16'
+  'harfbuzz=14.3.1'
+  'pcre2=10.47'
 )
 options=('!strip')
 package() {

@@ -28,10 +28,18 @@ Applications:
   `ayatana-ido`, `libayatana-indicator` and `libayatana-appindicator`.
   On pure Wayland sessions it needs `--enable-features=UseOzonePlatform
   --ozone-platform=wayland` (add them to `~/.config/spotify-flags.conf`).
+- `libreoffice` — free office suite (Writer, Calc, Impress, Draw, Math,
+  Base), built from The Document Foundation's official 26.8 Linux
+  x86-64 release. Installed under `/opt/libreoffice26.8`; the GTK3 UI
+  is available. KDE/Qt, GTK4 and Firebird integration are not included.
+  Needs `krb5` and `avahi`.
 
 Core / shell:
 
 - `lfs-base` — meta package providing untracked LFS base versions.
+- `krb5` — MIT Kerberos runtime (GSSAPI), used by LibreOffice's bundled
+  libcurl.
+- `avahi` — mDNS/DNS-SD client libraries, used by LibreOffice Impress.
 - `htop` — process viewer.
 - `btop` — resource monitor with GPU support.
 - `fastfetch` — system information tool.

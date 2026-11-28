@@ -1,0 +1,52 @@
+pkgname=libreoffice
+pkgver=26.8.3.1
+pkgrel=1
+pkgdesc="Free and open source productivity suite (official Document Foundation build)"
+arch=('x86_64')
+url="https://www.libreoffice.org/"
+license=('MPL-2.0')
+depends=(
+  'glibc' 'gcc-libs' 'zlib'
+  'libx11' 'libxau' 'libxdmcp' 'libxext' 'libxrender' 'libxfixes' 'libxi'
+  'libxcursor' 'libxdamage' 'libxcomposite' 'libxrandr' 'libxinerama' 'libxcb'
+  'libsm' 'libice' 'libcups'
+  'fontconfig' 'freetype2' 'cairo' 'pango' 'pixman' 'libpng'
+  'gdk-pixbuf2' 'gtk3' 'atk' 'at-spi2-core' 'glib2' 'dbus' 'libepoxy'
+  'wayland' 'libxkbcommon' 'expat' 'libffi' 'harfbuzz' 'libfribidi'
+  'pcre2' 'bzip2' 'util-linux'
+  'nss' 'nspr' 'krb5' 'avahi'
+)
+optdepends=(
+  'java-runtime: Java support for Base, macros and extensions'
+  'gst-plugins-base: media playback in Impress and Draw'
+)
+options=('!strip' '!emptydirs')
+source=("LibreOffice_26.8.3_Linux_x86-64_deb.tar.gz::https://download.documentfoundation.org/libreoffice/stable/26.8.3/deb/x86_64/LibreOffice_26.8.3_Linux_x86-64_deb.tar.gz")
+sha256sums=('e7cd3538e85818ff9dd9bb65386769fde927011242aace5a144989f4000dcabf')
+
+package() {
+  local debdir="${srcdir}/LibreOffice_26.8.3.1_Linux_x86-64_deb/DEBS"
+  local deb
+
+  for deb in "${debdir}"/*.deb; do
+    case "$(basename "${deb}")" in
+      libobasis26.8-kde-integration*|libobasis26.8-firebird*)
+        continue
+        ;;
+    esac
+    bsdtar -xOf "${deb}" data.tar.xz | tar -xJ -C "${pkgdir}"
+  done
+
+  # Optional components requiring libraries not available on this system.
+  rm -f "${pkgdir}/opt/libreoffice26.8/program/libvclplug_gtk4lo.so"
+  rm -f "${pkgdir}/opt/libreoffice26.8/program/libavmediagtk.so"
+  rm -f "${pkgdir}/opt/libreoffice26.8/program/libavmediagst.so"
+  rm -f "${pkgdir}/opt/libreoffice26.8/program/libavmediaqt6.so"
+  rm -f "${pkgdir}/opt/libreoffice26.8/program/libofficebean.so"
+
+  install -d "${pkgdir}/usr/bin"
+  rm -rf "${pkgdir}/usr/local"
+  ln -s /opt/libreoffice26.8/program/soffice "${pkgdir}/usr/bin/libreoffice26.8"
+  ln -s libreoffice26.8 "${pkgdir}/usr/bin/libreoffice"
+  ln -s libreoffice26.8 "${pkgdir}/usr/bin/soffice"
+}

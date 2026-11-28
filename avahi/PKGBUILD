@@ -1,0 +1,54 @@
+pkgname=avahi
+pkgver=0.8
+pkgrel=1
+pkgdesc="Service Discovery for Linux using mDNS/DNS-SD (client libraries)"
+arch=('x86_64')
+url="https://github.com/lathiat/avahi"
+license=('LGPL')
+depends=('glibc' 'expat' 'dbus')
+provides=('libavahi-client.so' 'libavahi-common.so' 'libavahi-core.so')
+source=("https://github.com/lathiat/avahi/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
+sha256sums=('060309d7a333d38d951bc27598c677af1796934dbd98e1024e7ad8de798fedda')
+
+build() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  ./configure --prefix=/usr \
+              --sysconfdir=/etc \
+              --localstatedir=/var \
+              --sbindir=/usr/bin \
+              --disable-static \
+              --disable-glib \
+              --disable-gobject \
+              --disable-libevent \
+              --disable-qt4 \
+              --disable-qt5 \
+              --disable-gtk \
+              --disable-gtk3 \
+              --disable-gdbm \
+              --disable-libdaemon \
+              --disable-python \
+              --disable-pygobject \
+              --disable-python-dbus \
+              --disable-mono \
+              --disable-monodoc \
+              --disable-autoipd \
+              --disable-doxygen-doc \
+              --disable-doxygen-dot \
+              --disable-doxygen-html \
+              --disable-manpages \
+              --disable-xmltoman \
+              --disable-nls \
+              --disable-rpath
+  make
+}
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  make DESTDIR="${pkgdir}" install
+
+  # Keep only the client libraries and development files.
+  rm -rf "${pkgdir}"/etc "${pkgdir}"/var "${pkgdir}"/run
+  rm -rf "${pkgdir}"/usr/bin "${pkgdir}"/usr/sbin
+  rm -rf "${pkgdir}"/usr/share "${pkgdir}"/usr/lib/systemd
+  rm -rf "${pkgdir}"/usr/lib/avahi
+}
