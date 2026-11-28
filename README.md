@@ -69,6 +69,14 @@ X11 compatibility:
   X11-only clients. Pulls in `libglvnd`, `libxfont2`, `libfontenc`,
   `libxcvt`, `libxshmfence`, `libtirpc`, `nettle`, `libxkbfile`, `xkbcomp`,
   `xorgproto` and `xorg-util-macros`.
+- `xwayland-satellite` — rootless Xwayland integration that gives a
+  pure-Wayland compositor a usable X11 display without needing compositor
+  support (Wine, Roblox Studio via Vinegar, games without Wayland support).
+  Start it once per session (`xwayland-satellite &`) and export `DISPLAY`.
+  Pulls in the XCB utility stack below.
+- `xcb-util`, `xcb-util-renderutil`, `xcb-util-image`, `xcb-util-cursor` —
+  XCB helper libraries (atoms, aux functions, render-util, XImage port and
+  cursor loading). Required to build and run `xwayland-satellite`.
 
 Gaming:
 

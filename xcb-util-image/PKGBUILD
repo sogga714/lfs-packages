@@ -1,0 +1,23 @@
+pkgname=xcb-util-image
+pkgver=0.4.1
+pkgrel=1
+pkgdesc="Utility libraries for XC Binding - Port of Xlib's XImage and XShmImage functions"
+arch=('x86_64')
+url="https://xcb.freedesktop.org"
+license=('X11-distribute-modifications-variant')
+depends=('glibc' 'libxcb' 'xcb-util-renderutil')
+makedepends=('xorg-util-macros' 'xorgproto')
+source=("$pkgname-$pkgver.tar.xz::https://xorg.freedesktop.org/archive/individual/lib/$pkgname-$pkgver.tar.xz")
+sha256sums=('ccad8ee5dadb1271fd4727ad14d9bd77a64e505608766c4e98267d9aede40d3d')
+
+build() {
+  cd "$pkgname-$pkgver"
+  ./configure --prefix=/usr --disable-static
+  make
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make DESTDIR="$pkgdir" install
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}
