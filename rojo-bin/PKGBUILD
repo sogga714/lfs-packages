@@ -1,0 +1,17 @@
+pkgname=rojo-bin
+pkgver=7.7.1
+pkgrel=1
+pkgdesc="Roblox project management and sync tool (prebuilt static binary)"
+arch=('x86_64')
+url="https://rojo.space"
+license=('MPL-2.0')
+depends=('glibc' 'gcc-libs')
+provides=('rojo')
+conflicts=('rojo' 'rojo-git')
+options=('!strip' '!debug')
+source=("rojo-$pkgver-linux-x86_64.zip::https://github.com/rojo-rbx/rojo/releases/download/v$pkgver/rojo-$pkgver-linux-x86_64.zip")
+sha256sums=('00feb4fa0829a1dd72b49df2639da519a352bfe13cadcd83969e2ba2bb5693c4')
+
+package() {
+  install -Dm755 "$srcdir/rojo" "$pkgdir/usr/bin/rojo"
+}

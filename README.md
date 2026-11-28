@@ -57,6 +57,8 @@ Core / shell:
 - `libnotify` — desktop notification library and `notify-send` tool.
 - `prismlauncher-bin` — Prism Launcher for Minecraft (self-contained Qt6
   portable bundle; provides `prismlauncher`).
+- `rojo-bin` — Rojo, project management and sync tool for Roblox
+  developers (prebuilt upstream Linux binary; provides `rojo`).
 - `moviebox-tui-bin` — terminal client for finding, downloading, and
   streaming movies and TV (prebuilt static binary; provides `moviebox-tui`).
   Playback needs `mpv` or `vlc`; DASH downloads need `yt-dlp` and `ffmpeg`.
