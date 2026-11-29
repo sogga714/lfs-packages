@@ -28,6 +28,11 @@ Applications:
   `ayatana-ido`, `libayatana-indicator` and `libayatana-appindicator`.
   On pure Wayland sessions it needs `--enable-features=UseOzonePlatform
   --ozone-platform=wayland` (add them to `~/.config/spotify-flags.conf`).
+- `wine` — Wine 11.0 compatibility layer for running Windows programs.
+  Built from the upstream source with LLVM-MinGW and new WoW64, so both
+  64-bit and 32-bit Windows applications run without 32-bit host
+  libraries. Includes the X11 and Wayland drivers, ALSA/PulseAudio,
+  OpenGL and Vulkan support.
 - `libreoffice` — free office suite (Writer, Calc, Impress, Draw, Math,
   Base), built from The Document Foundation's official 26.8 Linux
   x86-64 release. Installed under `/opt/libreoffice26.8`; the GTK3 UI
