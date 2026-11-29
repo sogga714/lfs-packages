@@ -1,0 +1,26 @@
+pkgname=xorg-font-util
+pkgver=1.4.2
+pkgrel=1
+pkgdesc="X.Org font utilities and fontutil pkg-config metadata"
+arch=(x86_64)
+url="https://xorg.freedesktop.org"
+license=(MIT)
+depends=(glibc)
+makedepends=(xorg-util-macros)
+provides=(font-util)
+conflicts=(font-util)
+source=(https://www.x.org/releases/individual/font/font-util-$pkgver.tar.xz)
+sha256sums=('02e4f8afdcf03cc8372ca9c37aa104b1e36b47722dbc79531be08f0a4c622999')
+
+build() {
+  cd font-util-$pkgver
+  ./configure --prefix=/usr --mandir=/usr/share/man \
+    --with-mapdir=/usr/share/fonts/util --with-fontrootdir=/usr/share/fonts
+  make
+}
+
+package() {
+  cd font-util-$pkgver
+  make DESTDIR="$pkgdir" install
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}

@@ -1,0 +1,49 @@
+pkgname=xorg-server
+pkgver=21.1.26
+pkgrel=1
+pkgdesc="X.Org X server, including the Xvfb virtual framebuffer server"
+arch=(x86_64)
+url="https://xorg.freedesktop.org"
+license=(MIT X11)
+depends=(glibc libepoxy libxfont2 pixman libpciaccess libdrm libxshmfence
+         libxcvt nettle libtirpc libxau libxdmcp libxkbfile libx11 libxext
+         libxfixes libxrender libglvnd mesa xkeyboard-config xkbcomp)
+makedepends=(xorgproto xtrans xorg-util-macros meson ninja libxfont2
+             libxkbfile libpciaccess libdrm libxshmfence libxcvt nettle
+             libtirpc pixman libepoxy libx11 libxext libxfixes libxrender
+             libxi libxtst libxres libxmu)
+provides=(x-server)
+conflicts=(xorg-server-xvfb)
+source=(https://www.x.org/releases/individual/xserver/xorg-server-$pkgver.tar.xz)
+sha256sums=('c8609f9cdafde14de7ec7cb406dac9507add1d536df8d3c3e3d3d9c1cd864066')
+
+build() {
+  meson setup build xorg-server-$pkgver \
+    --prefix=/usr --libdir=lib --buildtype=release \
+    -Dipv6=true \
+    -Dxvfb=true \
+    -Dxnest=false \
+    -Dxephyr=false \
+    -Dxorg=true \
+    -Dglamor=true \
+    -Dudev=false \
+    -Dudev_kms=false \
+    -Dsystemd_logind=false \
+    -Dsuid_wrapper=false \
+    -Ddtrace=false \
+    -Dlinux_acpi=false \
+    -Dlinux_apm=false \
+    -Dlibunwind=false \
+    -Dxdmcp=true \
+    -Dxcsecurity=true \
+    -Dxkb_dir=/usr/share/X11/xkb \
+    -Dxkb_output_dir=/var/lib/xkb
+  meson compile -C build
+}
+
+package() {
+  DESTDIR="$pkgdir" meson install -C build --no-rebuild
+  install -d "$pkgdir/var/lib/xkb"
+  install -d "$pkgdir/etc/X11/xorg.conf.d"
+  install -Dm644 xorg-server-$pkgver/COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}

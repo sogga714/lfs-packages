@@ -1,0 +1,40 @@
+pkgname=mesa
+pkgver=26.1.7
+pkgrel=1
+pkgdesc="Mesa 3D graphics libraries with the softpipe Gallium software rasterizer"
+arch=(x86_64)
+url="https://www.mesa3d.org"
+license=(MIT)
+depends=(glibc libdrm libx11 libxcb libxext libxfixes libxrandr libxshmfence
+         libxau libxdmcp libglvnd zlib libzstd expat)
+makedepends=(meson ninja python-mako xorgproto)
+provides=(libgl=26.1.7 libegl=26.1.7 libgbm=26.1.7 libgles=26.1.7
+          mesa-libgl=26.1.7 opengl-driver)
+source=(https://archive.mesa3d.org/mesa-$pkgver.tar.xz)
+sha256sums=('25e0a669e6638c3563e7be32a0a09f1888317e6eed0d047dc41d49dc8de26c7d')
+
+build() {
+  meson setup build mesa-$pkgver \
+    --prefix=/usr --libdir=lib --buildtype=release \
+    -Dplatforms=x11 \
+    -Dgallium-drivers=softpipe \
+    -Dvulkan-drivers= \
+    -Dllvm=disabled \
+    -Dglvnd=enabled \
+    -Dgbm=enabled \
+    -Degl=enabled \
+    -Dopengl=true \
+    -Dgles1=disabled \
+    -Dgles2=enabled \
+    -Dvideo-codecs= \
+    -Dgallium-rusticl=false \
+    -Dgallium-extra-hud=false \
+    -Dvalgrind=false \
+    -Dzstd=enabled
+  meson compile -C build
+}
+
+package() {
+  DESTDIR="$pkgdir" meson install -C build --no-rebuild
+  install -Dm644 mesa-$pkgver/docs/license.rst "$pkgdir/usr/share/licenses/$pkgname/license.rst"
+}

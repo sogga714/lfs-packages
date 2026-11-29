@@ -1,0 +1,24 @@
+pkgname=x11-apps
+pkgver=1.0.10
+pkgrel=1
+pkgdesc="X11 applications (xwd window dump utility)"
+arch=(x86_64)
+url="https://gitlab.freedesktop.org/xorg/app/xwd"
+license=(MIT)
+depends=(glibc libx11 libxkbfile)
+makedepends=(xorgproto xorg-util-macros meson ninja)
+provides=(xwd)
+conflicts=(xwd)
+source=(https://xorg.freedesktop.org/archive/individual/app/xwd-$pkgver.tar.xz)
+sha256sums=('4909eacc26c4cd5a9afcd1468aec26e7c646544639031bdad4f71173aa82f3c3')
+
+build() {
+  meson setup build xwd-$pkgver \
+    --prefix=/usr --libdir=lib --buildtype=release
+  meson compile -C build
+}
+
+package() {
+  DESTDIR="$pkgdir" meson install -C build --no-rebuild
+  install -Dm644 xwd-$pkgver/COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}

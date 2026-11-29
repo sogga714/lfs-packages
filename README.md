@@ -65,6 +65,14 @@ Core / shell:
 
 X11 compatibility:
 
+- `xorg-server` — X.Org X server 21.1.26 with the `Xvfb` virtual
+  framebuffer server, built with glamor and GLX support.
+- `mesa` — Mesa 26.1.7 OpenGL/EGL/GLES/GBM stack using the softpipe Gallium
+  software rasterizer (no LLVM dependency). Provides software GL 3.3 and
+  works with `Xvfb` via `LIBGL_ALWAYS_SOFTWARE=1`.
+- `x11-apps` — `xwd` window dump utility (provides `xwd`).
+- `libpciaccess`, `xorg-font-util` — PCI access library and X.Org font
+  utility metadata used by the X server.
 - `xwayland` — X server for the Wayland session, enabling Steam and other
   X11-only clients. Pulls in `libglvnd`, `libxfont2`, `libfontenc`,
   `libxcvt`, `libxshmfence`, `libtirpc`, `nettle`, `libxkbfile`, `xkbcomp`,

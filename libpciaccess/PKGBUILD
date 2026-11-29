@@ -1,0 +1,21 @@
+pkgname=libpciaccess
+pkgver=0.19
+pkgrel=1
+pkgdesc="X11 PCI access library"
+arch=(x86_64)
+url="https://gitlab.freedesktop.org/xorg/lib/libpciaccess"
+license=(MIT)
+depends=(glibc zlib)
+makedepends=(xorg-util-macros meson)
+source=(https://www.x.org/releases/individual/lib/libpciaccess-$pkgver.tar.xz)
+sha256sums=('3c55aa86c82e54a4e3109786f0463530d53b36b6d1cfd14616454f985dd2aa43')
+
+build() {
+  meson setup build "$pkgname-$pkgver" --prefix=/usr --libdir=lib --buildtype=release
+  meson compile -C build
+}
+
+package() {
+  DESTDIR="$pkgdir" meson install -C build --no-rebuild
+  install -Dm644 "$pkgname-$pkgver/COPYING" "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}
