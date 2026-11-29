@@ -1,0 +1,44 @@
+pkgname=yt-dlp
+pkgver=2026.11.23
+pkgrel=1
+pkgdesc="A feature-rich command-line audio/video downloader (youtube-dl fork)"
+arch=('any')
+url="https://github.com/yt-dlp/yt-dlp"
+license=('Unlicense')
+depends=('python' 'python-certifi')
+makedepends=('python-pip')
+provides=('youtube-dl')
+conflicts=('youtube-dl')
+optdepends=('ffmpeg: for video post-processing and merging'
+            'deno: JavaScript runtime required by some YouTube clients'
+            'aria2: external downloader support'
+            'rtmpdump: rtmp streams support'
+            'atomicparsley: embedding thumbnails in m4a files'
+            'python-mutagen: embedding thumbnails in certain formats'
+            'python-pycryptodome: decrypting AES-128 HLS streams'
+            'python-websockets: downloading over websocket'
+            'python-brotli: brotli content encoding support'
+            'python-secretstorage: --cookies-from-browser on Chromium-based browsers')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/yt-dlp/yt-dlp/releases/download/$pkgver/yt-dlp.tar.gz")
+sha256sums=('8f757547e94c723415fd82bb5da857d8e1b24be2e34218890dfaac134907723e')
+
+build() {
+  cd "$pkgname"
+  python3 -m pip wheel --no-deps --no-cache-dir -w dist .
+}
+
+package() {
+  cd "$pkgname"
+  python3 -m pip install --ignore-installed --root="$pkgdir" --prefix=/usr --no-deps --no-warn-script-location dist/*.whl
+  rm -f "$pkgdir"/usr/lib/python3.14/site-packages/*.dist-info/direct_url.json
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 yt-dlp.1 "$pkgdir/usr/share/man/man1/yt-dlp.1"
+
+  install -Dm644 completions/bash/yt-dlp "$pkgdir/usr/share/bash-completion/completions/yt-dlp"
+  install -Dm644 completions/zsh/_yt-dlp "$pkgdir/usr/share/zsh/site-functions/_yt-dlp"
+  install -Dm644 completions/fish/yt-dlp.fish "$pkgdir/usr/share/fish/vendor_completions.d/yt-dlp.fish"
+
+  # youtube-dl compatibility entry point
+  ln -s yt-dlp "$pkgdir/usr/bin/youtube-dl"
+}

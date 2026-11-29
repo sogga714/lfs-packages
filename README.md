@@ -67,6 +67,13 @@ Core / shell:
   `libass` and `libplacebo`.
 - `libass`, `libplacebo` — subtitle rendering and GPU-accelerated video
   rendering libraries required by `mpv`.
+- `yt-dlp` — feature-rich command-line audio/video downloader (youtube-dl
+  fork), installed as a Python package. Also provides a `youtube-dl`
+  compatibility command. `ffmpeg` is needed for merging and
+  post-processing; `deno` (or another supported JS runtime) is required by
+  some YouTube clients.
+- `python-certifi` — Mozilla CA bundle for Python, needed for HTTPS
+  certificate verification (the LFS Python has no usable trust store).
 
 X11 compatibility:
 
