@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=fsv
+GenericName=File System Visualizer
+Comment=3D file system visualizer in cyberspace
+Exec=fsv %f
+Icon=system-file-manager
+Terminal=false
+Categories=Utility;FileTools;
+StartupNotify=true

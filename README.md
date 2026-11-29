@@ -53,6 +53,9 @@ Core / shell:
 - `fastfetch` — system information tool.
 - `fetch` — animated 3D terminal fetch; uses fastfetch logos.
 - `cmatrix` — curses-based scrolling "Matrix"-like screen.
+- `fsv` — 3D file system visualizer in cyberspace (GTK3 fork, `jabl/fsv`
+  3.0), with a desktop entry. Requires `cglm` and `glu`.
+- `cglm`, `glu` — OpenGL math and GLU utility libraries used by `fsv`.
 - `cava` — console audio visualizer with PulseAudio, PipeWire, ALSA and
   ncurses support. Uses `fftw` and `iniparser`.
 - `fftw`, `iniparser` — FFT and INI parsing libraries used by `cava`.

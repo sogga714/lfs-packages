@@ -1,0 +1,22 @@
+pkgname=glu
+pkgver=9.0.3
+pkgrel=1
+pkgdesc="Mesa OpenGL utility library"
+arch=('x86_64')
+url="https://gitlab.freedesktop.org/mesa/glu"
+license=('SGI-B-2.0' 'MIT')
+depends=('glibc' 'libglvnd')
+makedepends=('meson' 'ninja' 'gcc')
+source=(https://mesa.freedesktop.org/archive/glu/glu-$pkgver.tar.xz)
+sha256sums=('bd43fe12f374b1192eb15fe20e45ff456b9bc26ab57f0eee919f96ca0f8a330f')
+
+build() {
+  cd "glu-$pkgver"
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Ddefault_library=shared
+  meson compile -C build
+}
+
+package() {
+  cd "glu-$pkgver"
+  meson install -C build --destdir "$pkgdir"
+}

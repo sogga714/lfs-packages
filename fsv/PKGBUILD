@@ -1,0 +1,28 @@
+pkgname=fsv
+pkgver=3.0
+pkgrel=1
+pkgdesc="3D file system visualizer (GTK3 fork)"
+arch=('x86_64')
+url="https://github.com/jabl/fsv"
+license=('LGPL-2.1-or-later')
+depends=('glibc' 'gtk3' 'gdk-pixbuf2' 'libepoxy' 'cglm' 'glu')
+makedepends=('meson' 'ninja' 'gcc' 'gettext')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/jabl/fsv/archive/refs/tags/fsv-$pkgver.tar.gz"
+        'fsv.desktop')
+sha256sums=('1980d765e8eb708fab9e224488616e638cf002abbbbff86e53c3245b38517d9a'
+            '2a4a1db27de609a6e320db132346ae3a496356da7e59af1e80b1627f6b13ce2a')
+
+build() {
+  cd "fsv-fsv-$pkgver"
+  meson setup build --prefix=/usr --buildtype=release \
+    -Dc_args='-std=gnu17 -Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration'
+  meson compile -C build
+}
+
+package() {
+  cd "fsv-fsv-$pkgver"
+  install -Dm755 build/src/fsv "$pkgdir/usr/bin/fsv"
+  install -d "$pkgdir/usr/share/doc/fsv"
+  install -m644 doc/*.html doc/*.png "$pkgdir/usr/share/doc/fsv/"
+  install -Dm644 "$srcdir/fsv.desktop" "$pkgdir/usr/share/applications/fsv.desktop"
+}
