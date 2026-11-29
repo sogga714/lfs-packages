@@ -52,6 +52,8 @@ Core / shell:
 - `dmidecode` — SMBIOS/DMI table decoder (`dmidecode`, `biosdecode`, `vpddecode`).
 - `dosfstools` — FAT12/16/32 filesystem utilities (`mkfs.fat`, `fsck.fat`,
   `fatlabel`).
+- `rar` — proprietary RAR archiver (`rar`, `unrar`) from RARLAB 7.23.
+  Provides `unrar`; the trial version is free to use for 40 days.
 - `wl-clipboard`, `cliphist-bin`, `grim`, `slurp`, `fnott`, `mako`, `playerctl`,
   `wlr-randr`, `yambar` — Wayland desktop utilities.
 - `libnotify` — desktop notification library and `notify-send` tool.

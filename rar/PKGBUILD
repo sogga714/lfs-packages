@@ -1,0 +1,27 @@
+# Maintainer: Daniel <sogga714@users.noreply.github.com>
+
+pkgname=rar
+pkgver=7.23
+_pkgver=723
+pkgrel=1
+pkgdesc="A command-line port of the rar compression utility."
+url="https://www.rarlab.com"
+arch=('x86_64')
+license=('custom')
+depends=('gcc-libs')
+provides=('unrar')
+conflicts=('unrar' 'rar-beta')
+backup=('etc/rarfiles.lst')
+source=('rar.1'
+        "https://www.rarlab.com/rar/rarlinux-x64-${_pkgver}.tar.gz")
+sha256sums=('f77712afda00b22fb11d4b4cb14bc80b21c97baeaf008992dad2e27bb9edf14c'
+            '759b4b6aa0d9f77131882162951193f3a0e54bf60e1d8dc4255aa308accab588')
+
+package() {
+  install -Dm755 rar/rar       "$pkgdir/usr/bin/rar"
+  install -Dm755 rar/unrar     "$pkgdir/usr/bin/unrar"
+  install -Dm755 rar/default.sfx "$pkgdir/usr/lib/default.sfx"
+  install -Dm644 rar/license.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 rar.1         "$pkgdir/usr/share/man/man1/rar.1"
+  install -Dm644 rar/rarfiles.lst "$pkgdir/etc/rarfiles.lst"
+}
