@@ -1,0 +1,39 @@
+pkgname=openssh
+pkgver=10.6p2
+pkgrel=1
+pkgdesc="SSH protocol implementation for remote login, command execution and file transfer"
+arch=('x86_64')
+url="https://www.openssh.com/portable.html"
+license=('BSD' 'ISC' 'MIT' 'custom')
+depends=('glibc' 'openssl' 'zlib')
+backup=('etc/ssh/ssh_config' 'etc/ssh/sshd_config' 'etc/ssh/moduli')
+install=openssh.install
+source=("https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/$pkgname-$pkgver.tar.gz"
+        'sshd.init')
+sha256sums=('9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b'
+            '03315e701c5bd4cd3597242c8fcca5133cb411880d47114f5482f34611c2ab3b')
+
+build() {
+  cd "$pkgname-$pkgver"
+  ./configure --prefix=/usr \
+              --sysconfdir=/etc/ssh \
+              --with-privsep-path=/var/lib/sshd \
+              --with-default-path=/usr/bin \
+              --with-superuser-path=/usr/sbin:/usr/bin \
+              --with-pid-dir=/run
+  make
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make DESTDIR="$pkgdir" install
+
+  install -Dm755 contrib/ssh-copy-id "$pkgdir/usr/bin/ssh-copy-id"
+  install -Dm644 contrib/ssh-copy-id.1 "$pkgdir/usr/share/man/man1/ssh-copy-id.1"
+  install -d "$pkgdir/usr/share/doc/$pkgname-$pkgver"
+  install -m644 INSTALL LICENCE OVERVIEW README* \
+    "$pkgdir/usr/share/doc/$pkgname-$pkgver/"
+
+  install -d -g sys -m700 "$pkgdir/var/lib/sshd"
+  install -Dm755 "$srcdir/sshd.init" "$pkgdir/etc/rc.d/init.d/sshd"
+}

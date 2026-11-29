@@ -45,6 +45,9 @@ Core / shell:
 - `krb5` — MIT Kerberos runtime (GSSAPI), used by LibreOffice's bundled
   libcurl.
 - `avahi` — mDNS/DNS-SD client libraries, used by LibreOffice Impress.
+- `openssh` — OpenSSH 10.6p2 client and server (`ssh`, `scp`, `sftp`,
+  `sshd`). Includes the SysV `/etc/rc.d/init.d/sshd` boot script; the
+  service is not enabled automatically.
 - `htop` — process viewer.
 - `btop` — resource monitor with GPU support.
 - `fastfetch` — system information tool.
