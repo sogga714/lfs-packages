@@ -62,6 +62,11 @@ Core / shell:
 - `moviebox-tui-bin` — terminal client for finding, downloading, and
   streaming movies and TV (prebuilt static binary; provides `moviebox-tui`).
   Playback needs `mpv` or `vlc`; DASH downloads need `yt-dlp` and `ffmpeg`.
+- `mpv` — free, open-source media player (0.42.0) with Wayland, X11, DRM,
+  PipeWire, PulseAudio and ALSA support. Built against FFmpeg 7.1.1,
+  `libass` and `libplacebo`.
+- `libass`, `libplacebo` — subtitle rendering and GPU-accelerated video
+  rendering libraries required by `mpv`.
 
 X11 compatibility:
 

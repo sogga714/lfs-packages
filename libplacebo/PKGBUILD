@@ -1,0 +1,41 @@
+pkgname=libplacebo
+pkgver=7.387.0
+pkgrel=1
+pkgdesc="Reusable library for GPU-accelerated video/image rendering primitives"
+arch=('x86_64')
+url="https://github.com/haasn/libplacebo"
+license=('LGPL-2.1-or-later')
+depends=('glibc' 'libglvnd')
+makedepends=('meson' 'ninja' 'python' 'vulkan-headers' 'wayland-protocols')
+provides=('libplacebo.so')
+source=("https://code.videolan.org/videolan/libplacebo/-/archive/v$pkgver/libplacebo-v$pkgver.tar.gz"
+        "https://github.com/Dav1dde/glad/archive/refs/tags/v2.0.8.tar.gz")
+sha256sums=('3bf5d72786682c194387c33d563872f6bfe202a9816f9dde6535a31a9b2e0d74'
+            '44f06f9195427c7017f5028d0894f57eb216b0a8f7c4eda7ce883732aeb2d0fc')
+
+build() {
+  cd "$pkgname-v$pkgver"
+  export PYTHONPATH="$srcdir/glad-2.0.8"
+  meson setup build \
+    --prefix=/usr \
+    --libdir=lib \
+    --buildtype=release \
+    -Dvulkan=disabled \
+    -Dglslang=disabled \
+    -Dshaderc=disabled \
+    -Dlcms=disabled \
+    -Ddovi=disabled \
+    -Dlibdovi=disabled \
+    -Dunwind=disabled \
+    -Dxxhash=disabled \
+    -Dd3d11=disabled \
+    -Dopengl=enabled \
+    -Ddemos=false
+  meson compile -C build
+}
+
+package() {
+  cd "$pkgname-v$pkgver"
+  meson install -C build --destdir "$pkgdir"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

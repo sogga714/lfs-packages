@@ -1,0 +1,26 @@
+pkgname=libass
+pkgver=0.17.5
+pkgrel=1
+pkgdesc="A portable library for SSA/ASS subtitles rendering"
+arch=('x86_64')
+url="https://github.com/libass/libass"
+license=('BSD')
+depends=('glibc' 'fontconfig' 'freetype2' 'libfribidi' 'harfbuzz')
+makedepends=('pkgconf' 'nasm')
+provides=('libass.so')
+source=("https://github.com/libass/libass/releases/download/$pkgver/libass-$pkgver.tar.xz")
+sha256sums=('2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc')
+
+build() {
+  cd "$pkgname-$pkgver"
+  ./configure --prefix=/usr \
+    --enable-fontconfig \
+    --disable-libunibreak
+  make
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make DESTDIR="$pkgdir" install
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}
