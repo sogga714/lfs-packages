@@ -1,0 +1,63 @@
+# Maintainer: Daniel <sogga714@users.noreply.github.com>
+# Official KDE AppImage repackaged for LFS (no Qt6/KF6 stack on this system)
+
+pkgname=kdenlive-bin
+pkgver=26.08.3
+pkgrel=1
+pkgdesc="Non-linear video editor from KDE (official AppImage build)"
+arch=('x86_64')
+url="https://apps.kde.org/kdenlive/"
+license=('GPL-2.0-or-later')
+provides=('kdenlive')
+conflicts=('kdenlive')
+depends=('glibc' 'gcc-libs' 'libglvnd' 'libdrm' 'libx11' 'libxcb' 'libxau'
+         'libxdmcp' 'libffi' 'wayland')
+optdepends=('mesa: hardware accelerated preview and rendering'
+            'vulkan-icd-loader: Vulkan based effects and preview')
+options=('!strip' '!debug')
+source=("kdenlive-${pkgver}-x86_64.AppImage::https://download.kde.org/stable/kdenlive/${pkgver%.*}/linux/kdenlive-${pkgver}-x86_64.AppImage")
+sha256sums=('2c8322edfc86605e4c98a78a019310d9b4fc46bb8e94e6fe313dc7dd987e7671')
+
+package() {
+  local appdir="${pkgdir}/opt/kdenlive"
+
+  cd "$srcdir"
+  chmod +x "kdenlive-${pkgver}-x86_64.AppImage"
+  "./kdenlive-${pkgver}-x86_64.AppImage" --appimage-extract >/dev/null
+
+  install -d "$appdir"
+  cp -a squashfs-root/. "$appdir/"
+
+  # Launcher
+  install -d "$pkgdir/usr/bin"
+  cat > "$pkgdir/usr/bin/kdenlive" <<'EOF'
+#!/bin/sh
+exec /opt/kdenlive/AppRun "$@"
+EOF
+  chmod 755 "$pkgdir/usr/bin/kdenlive"
+
+  # Desktop integration
+  install -d "$pkgdir/usr/share/applications"
+  sed 's|^Exec=.*|Exec=/usr/bin/kdenlive %F|' \
+    "$appdir/org.kde.kdenlive.desktop" > "$pkgdir/usr/share/applications/kdenlive.desktop"
+
+  install -d "$pkgdir/usr/share/metainfo"
+  install -m644 "$appdir/usr/share/metainfo/org.kde.kdenlive.appdata.xml" \
+    "$pkgdir/usr/share/metainfo/"
+
+  install -d "$pkgdir/usr/share/mime/packages"
+  install -m644 "$appdir/usr/share/mime/packages/org.kde.kdenlive.xml" \
+    "$pkgdir/usr/share/mime/packages/"
+
+  local size
+  for size in 16 22 32 48 64 128 256 512; do
+    install -Dm644 "$appdir/usr/share/icons/hicolor/${size}x${size}/apps/kdenlive.png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/kdenlive.png"
+  done
+  install -Dm644 "$appdir/usr/share/icons/hicolor/scalable/apps/kdenlive.svg" \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/kdenlive.svg"
+
+  # The AppImage extractor creates restrictive (0700) directories
+  chmod -R u+rwX,go+rX,go-w "$pkgdir"
+  find "$pkgdir/opt" -type d -exec chmod 755 {} +
+}

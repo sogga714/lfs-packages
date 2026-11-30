@@ -37,6 +37,10 @@ Applications:
   64-bit and 32-bit Windows applications run without 32-bit host
   libraries. Includes the X11 and Wayland drivers, ALSA/PulseAudio,
   OpenGL and Vulkan support.
+- `kdenlive-bin` — non-linear video editor from KDE 26.08.3, packaged
+  from the official KDE AppImage into `/opt/kdenlive`. Bundles Qt 6,
+  KDE Frameworks 6, MLT, FFmpeg, frei0r and Breeze. Provides
+  `kdenlive`; no Qt6/KF6 packages are needed on the host.
 - `libreoffice` — free office suite (Writer, Calc, Impress, Draw, Math,
   Base), built from The Document Foundation's official 26.8 Linux
   x86-64 release. Installed under `/opt/libreoffice26.8`; the GTK3 UI
