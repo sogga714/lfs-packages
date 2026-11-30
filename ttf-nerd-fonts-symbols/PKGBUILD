@@ -1,0 +1,21 @@
+pkgname=ttf-nerd-fonts-symbols
+pkgver=3.5.1
+pkgrel=1
+pkgdesc="Symbols-only Nerd Font for terminal icons (fallback font)"
+arch=('x86_64')
+url="https://github.com/ryanoasis/nerd-fonts"
+license=('MIT')
+depends=()
+source=("NerdFontsSymbolsOnly-$pkgver.tar.xz::https://github.com/ryanoasis/nerd-fonts/releases/download/v$pkgver/NerdFontsSymbolsOnly.tar.xz")
+sha256sums=('01172f37db8543edb102e5cb5c64101c9f4686630804d49b419aa07b23a69996')
+
+package() {
+  install -Dm644 SymbolsNerdFont-Regular.ttf \
+    "$pkgdir/usr/share/fonts/nerd-fonts-symbols/SymbolsNerdFont-Regular.ttf"
+  install -Dm644 SymbolsNerdFontMono-Regular.ttf \
+    "$pkgdir/usr/share/fonts/nerd-fonts-symbols/SymbolsNerdFontMono-Regular.ttf"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 10-nerd-font-symbols.conf \
+    "$pkgdir/etc/fonts/conf.d/10-nerd-font-symbols.conf"
+}

@@ -83,6 +83,10 @@ Core / shell:
   provides `yazi`). `file` enables MIME detection; `ffmpeg`, `7zip`, `jq`,
   `poppler`, `fd`, `ripgrep`, `fzf`, `zoxide` and `imagemagick` enable
   optional previews and search features.
+- `ttf-nerd-fonts-symbols` — symbols-only Nerd Font (3.5.1), used as a
+  fallback font for terminal icons in Yazi, Neovim, shell prompts, etc.
+  Add `Symbols Nerd Font Mono` after the primary font in the terminal
+  config if the terminal does not pick it up automatically.
 - `mpv` — free, open-source media player (0.42.0) with Wayland, X11, DRM,
   PipeWire, PulseAudio and ALSA support. Built against FFmpeg 7.1.1,
   `libass` and `libplacebo`.
