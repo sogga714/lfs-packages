@@ -1,0 +1,45 @@
+pkgname=yazi-bin
+pkgver=26.9.1
+pkgrel=1
+pkgdesc="Blazing fast terminal file manager written in Rust, based on async I/O (prebuilt static binary)"
+arch=('x86_64')
+url="https://github.com/sxyazi/yazi"
+license=('MIT')
+provides=('yazi')
+conflicts=('yazi')
+depends=()
+optdepends=(
+  'file: for MIME type detection'
+  'ffmpeg: for video thumbnails'
+  '7zip: for archive extraction and preview'
+  'jq: for JSON preview'
+  'poppler: for PDF preview'
+  'fd: for file searching'
+  'ripgrep: for file content searching'
+  'fzf: for quick file subtree navigation'
+  'zoxide: for historical directories navigation'
+  'imagemagick: for image and font preview'
+  'chafa: for ASCII image preview as fallback'
+  'wl-clipboard: for Wayland clipboard support'
+  'xclip: for X11 clipboard support'
+  'git: for Yazi package management'
+)
+source=("yazi-$pkgver.zip::https://github.com/sxyazi/yazi/releases/download/v$pkgver/yazi-x86_64-unknown-linux-musl.zip")
+sha256sums=('9b9c39decccf8cb0ff53a7d637d38f8a79d93bbd0099f4ea9c619ef6bb392f5d')
+
+package() {
+  cd "yazi-x86_64-unknown-linux-musl"
+
+  install -Dm755 yazi "$pkgdir/usr/bin/yazi"
+  install -Dm755 ya "$pkgdir/usr/bin/ya"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+
+  install -Dm644 completions/yazi.bash "$pkgdir/usr/share/bash-completion/completions/yazi"
+  install -Dm644 completions/ya.bash "$pkgdir/usr/share/bash-completion/completions/ya"
+  install -Dm644 completions/yazi.fish "$pkgdir/usr/share/fish/vendor_completions.d/yazi.fish"
+  install -Dm644 completions/ya.fish "$pkgdir/usr/share/fish/vendor_completions.d/ya.fish"
+  install -Dm644 completions/_yazi "$pkgdir/usr/share/zsh/site-functions/_yazi"
+  install -Dm644 completions/_ya "$pkgdir/usr/share/zsh/site-functions/_ya"
+}
