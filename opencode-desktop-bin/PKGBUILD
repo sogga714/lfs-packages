@@ -1,0 +1,51 @@
+pkgname=opencode-desktop-bin
+pkgver=2.4.3
+pkgrel=1
+pkgdesc="OpenCode desktop client (prebuilt)"
+arch=('x86_64')
+url="https://opencode.ai"
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'gtk3' 'nss' 'libxss' 'libxtst' 'at-spi2-core'
+         'libnotify' 'alsa-lib' 'libcups' 'dbus' 'libxkbcommon' 'libgbm'
+         'wayland' 'libx11' 'libxcb' 'expat' 'libffi' 'pcre2' 'zlib'
+         'util-linux' 'libdrm' 'libepoxy' 'freetype2' 'fontconfig' 'cairo'
+         'pango' 'gdk-pixbuf2' 'harfbuzz' 'libpng' 'pixman' 'libxi'
+         'libxrandr' 'libxfixes' 'libxcursor' 'libxcomposite' 'libxdamage'
+         'libxrender' 'libxext' 'libxinerama' 'libxau' 'libxdmcp' 'libudev')
+optdepends=('xdg-utils: open external links'
+            'libsecret: credential storage'
+            'ripgrep: faster file search'
+            'libayatana-appindicator: tray icon support')
+provides=('opencode-desktop')
+conflicts=('opencode-desktop')
+options=('!strip' '!debug')
+source=("opencode-desktop-${pkgver}-linux-amd64.deb::https://opencode.ai/files/bin/${pkgver}/opencode-desktop-linux-amd64.deb"
+        "LICENSE::https://raw.githubusercontent.com/anomalyco/opencode/v${pkgver}/LICENSE")
+sha256sums=('2bca6be7eb9449622ca73d493bbca49c761e5edabb594ca6bd5f28e67c890979'
+            '625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b')
+
+package() {
+  cd "$srcdir"
+
+  ar x "opencode-desktop-${pkgver}-linux-amd64.deb" data.tar.*
+  tar -xf data.tar.* --no-same-owner -C "$pkgdir"
+
+  # Debian/update metadata is not useful for a pacman-managed install
+  rm -rf "$pkgdir/usr/share/doc"
+  rm -f "$pkgdir/opt/OpenCode/resources/app-update.yml"
+  rm -f "$pkgdir/opt/OpenCode/resources/apparmor-profile"
+
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/opencode-desktop" <<'EOF'
+#!/bin/bash
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+if [[ -f "$XDG_CONFIG_HOME/opencode-desktop-flags.conf" ]]; then
+  OPENCODE_USER_FLAGS="$(grep -v '^#' "$XDG_CONFIG_HOME/opencode-desktop-flags.conf")"
+fi
+exec /opt/OpenCode/ai.opencode $OPENCODE_USER_FLAGS "$@"
+EOF
+
+  sed -i 's|Exec=/opt/OpenCode/[^[:space:]]*|Exec=opencode-desktop|' \
+    "$pkgdir"/usr/share/applications/*.desktop
+
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

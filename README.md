@@ -28,6 +28,10 @@ Applications:
   `ayatana-ido`, `libayatana-indicator` and `libayatana-appindicator`.
   On pure Wayland sessions it needs `--enable-features=UseOzonePlatform
   --ozone-platform=wayland` (add them to `~/.config/spotify-flags.conf`).
+- `opencode-desktop-bin` — OpenCode desktop client 2.4.3, packaged from the
+  official Debian build with its bundled Electron runtime. Provides
+  `opencode-desktop`. `xdg-utils`, `libsecret` and `ripgrep` are optional
+  enhancements.
 - `wine` — Wine 11.0 compatibility layer for running Windows programs.
   Built from the upstream source with LLVM-MinGW and new WoW64, so both
   64-bit and 32-bit Windows applications run without 32-bit host
