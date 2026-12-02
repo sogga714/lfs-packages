@@ -160,6 +160,14 @@ Waybar and its build chain:
 - `waybar` — built with Mango workspace support, pulseaudio, PipeWire, MPRIS,
   libinput, and libudev. Tray and libnl/network modules are disabled for now.
 
+Development:
+
+- `cargo` — Rust toolchain 1.100.1 (`rustc`, `cargo`, `rust-std`, `rustfmt`,
+  `clippy`) installed from the official static `x86_64-unknown-linux-gnu`
+  release tarball. Provides and conflicts with `rust`/`rustc`; builds
+  crates with the system `gcc` linker. No `rustup`, no cross targets and no
+  `rust-docs`/`rust-analyzer`.
+
 ## Build
 
 Run as a non-root user; `makepkg` refuses root.
